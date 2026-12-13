@@ -16,7 +16,7 @@
    PICTURE: echte Seiten aus den PDFs als gefächerte Hefte und Blätter-Galerien
    COLOUR and TYPE: Design v3: Weiß/Anthrazit, ein warmer Akzent (Ton), echte Fotos; Inter + Inter Tight
    LAYOUT: Shop-Startseite (Hero, Vertrauen, Probleme, Produkte, Ablauf, Vergleich, Über uns, FAQ) + Produkt-, Danke- und Rechtsseiten als Hash-Ansichten */
-:root{color-scheme:light dark;--bg:light-dark(#FAF9F7,#18211b);--bg2:light-dark(#F1EFEB,#202b23);--card:light-dark(#fff,#243029);--ink:light-dark(#18181A,#EFE8DC);--mut:light-dark(#6E6E73,#b8c3b5);--line:light-dark(#E4E2DE,#36433b);--g:#18181A;--gold:#9C6347;--sal:#5B6E52}
+:root{color-scheme:light dark;--bg:light-dark(#FAF9F7,#18211b);--bg2:light-dark(#F1EFEB,#202b23);--card:light-dark(#fff,#243029);--ink:light-dark(#18181A,#EFE8DC);--mut:light-dark(#6E6E73,#b8c3b5);--line:light-dark(#E4E2DE,#36433b);--g:#18181A;--gold:#8A6631;--sal:#8A6631}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -68,7 +68,7 @@ details{background:var(--card);border:1px solid var(--line);border-radius:12px;m
 summary{cursor:pointer;list-style:none;padding:16px 48px 16px 18px;font-weight:600;position:relative;min-height:44px}summary::-webkit-details-marker{display:none}
 summary:after{content:"+";position:absolute;right:18px;top:12px;font-size:24px;color:var(--sal)}details[open] summary:after{content:"–"}
 details>div{padding:0 18px 16px;color:var(--mut)}
-.free{background:var(--sal);color:#fff}.free .btn{background:#fff;color:#18181A}
+.free{background:var(--sal);color:#fff}
 .fgrid2{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:32px;align-items:center}
 .free img{border-radius:4px 10px 10px 4px;box-shadow:0 20px 34px -18px rgba(0,0,0,.6);max-width:260px;margin-left:auto;transform:rotate(3deg)}
 .crisis{background:var(--bg2);font-size:15px}
@@ -80,7 +80,7 @@ details>div{padding:0 18px 16px;color:var(--mut)}
 .gal figcaption{font-size:13.5px;color:var(--mut);margin-top:8px}
 .galnav{display:flex;gap:8px;margin-top:6px}.galnav button{min-width:44px;min-height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer}
 .buybox{position:sticky;top:90px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
-.buybox ul{list-style:none;padding:0;margin:14px 0 0;font-size:14.5px;display:grid;gap:6px}.buybox li:before{content:"✓ ";color:var(--sal);font-weight:700}
+.buybox ul{list-style:none;padding:0;margin:14px 0 0;font-size:14.5px;display:grid;gap:6px}.buybox li:before{content:"\2726  ";color:var(--gold);font-weight:400}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}.box ul{padding-left:1.1em;margin:.3em 0 0}.box li{margin:.25em 0}
 .toc{counter-reset:t;list-style:none;padding:0;margin:0}.toc li{counter-increment:t;display:flex;gap:12px;padding:9px 0;border-bottom:1px dashed var(--line)}.toc li:before{content:counter(t,decimal-leading-zero);font:700 15px "Inter Tight",Inter,sans-serif;color:var(--gold);min-width:26px}
@@ -99,15 +99,15 @@ footer{background:var(--g);color:#d9d2c4;font-size:14.5px}footer a{color:#FAF9F7
 /* v4: Effekte */
 header.top{background:color-mix(in srgb,var(--g) 92%,transparent);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);transition:box-shadow .3s}
 header.top .hbar{transition:padding .3s}header.top.mini .hbar{padding-block:6px}header.top.mini .mono{width:40px}
-.logo{font-size:24px;letter-spacing:-.01em}.logo .mono{width:50px;height:auto;transition:transform .5s cubic-bezier(.2,.8,.2,1),width .3s;filter:drop-shadow(0 2px 6px rgba(160,103,75,.35))}
+.logo{font-size:24px;letter-spacing:-.01em}.logo .mono{width:50px;height:auto;transition:transform .5s cubic-bezier(.2,.8,.2,1),width .3s;filter:drop-shadow(0 2px 6px rgba(185,140,74,.35))}
 .logo:hover .mono{transform:rotate(-6deg) scale(1.06)}
 .logo .wm{display:block;height:44px;width:auto;transition:filter .3s}.logo:hover .wm{filter:brightness(1.12)}
-.hero{position:relative;background:radial-gradient(900px 480px at 88% 18%,rgba(160,103,75,.38),transparent 62%),radial-gradient(700px 420px at 4% 105%,rgba(91,110,82,.42),transparent 60%),var(--g)}
+.hero{position:relative;background:radial-gradient(900px 480px at 88% 18%,rgba(185,140,74,.38),transparent 62%),radial-gradient(700px 420px at 4% 105%,rgba(91,110,82,.42),transparent 60%),var(--g)}
 .hero:before{content:"";position:absolute;left:-90px;bottom:-110px;width:420px;height:433px;background:url(img/logo-520.png) center/contain no-repeat;opacity:.05;pointer-events:none}
 .hero .wrap{position:relative}
-.hero h1{background:linear-gradient(100deg,#FAF9F7 30%,#F2C9A0 70%,#FAF9F7);-webkit-background-clip:text;background-clip:text;color:transparent}
-.btn{position:relative;overflow:hidden;transition:transform .2s,box-shadow .25s,filter .2s;box-shadow:0 8px 18px -10px rgba(160,103,75,.8)}
-.btn:hover{transform:translateY(-2px);filter:brightness(1.06);box-shadow:0 14px 26px -12px rgba(160,103,75,.9)}
+.hero h1{background:linear-gradient(100deg,#FAF9F7 30%,#EAD3A6 70%,#FAF9F7);-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{position:relative;overflow:hidden;transition:transform .2s,box-shadow .25s,filter .2s;box-shadow:0 8px 18px -10px rgba(185,140,74,.8)}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.06);box-shadow:0 14px 26px -12px rgba(185,140,74,.9)}
 .btn.alt{box-shadow:none}.btn.alt:hover{box-shadow:0 10px 22px -14px currentColor}
 .btn:not(.alt):after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-120%);transition:transform .7s}
 .btn:not(.alt):hover:after{transform:translateX(120%)}
@@ -125,11 +125,14 @@ header.top .hbar{transition:padding .3s}header.top.mini .hbar{padding-block:6px}
 @media(max-width:760px){.logo .wm{height:34px}.logo{font-size:21px}.logo .mono{width:42px}.hero:before{width:260px;height:268px;left:auto;right:-70px;bottom:-60px}}
 /* v5: Adventsleiste, Verkaufsstatus */
 [id]{scroll-margin-top:90px}
-.adv{display:block;background:radial-gradient(ellipse 55% 160% at 50% 50%,rgba(156,99,71,.55),rgba(156,99,71,.18) 55%,rgba(156,99,71,0) 80%),#1c1918;color:#EAD3A6;text-decoration:none;font-size:14.5px;text-align:center;padding:9px 16px}.adv b{font-weight:700}.adv span{text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.adv{display:block;background:radial-gradient(ellipse 55% 160% at 50% 50%,rgba(185,140,74,.55),rgba(185,140,74,.18) 55%,rgba(185,140,74,0) 80%),#1c1918;color:#EAD3A6;text-decoration:none;font-size:14.5px;text-align:center;padding:9px 16px}.adv b{font-weight:700}.adv span{text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 .btn.soon{background:var(--bg2);color:var(--mut);box-shadow:none;cursor:default;border:1.5px dashed var(--line)}.btn.soon:hover{transform:none;filter:none}.btn.soon:after{display:none}
 .soonnote{font-size:14px;background:color-mix(in srgb,var(--sal) 12%,var(--card));border:1px solid color-mix(in srgb,var(--sal) 35%,var(--line));border-radius:12px;padding:12px 14px;margin-top:12px}.soonnote a{font-weight:600}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}}
 
+.btn:not(.alt):not(.o):not(.soon):not(.l){background:linear-gradient(135deg,#E3C384,#B98C4A);color:#18181A}
+.free{background:radial-gradient(ellipse 70% 120% at 30% 40%,rgba(185,140,74,.28),rgba(185,140,74,0) 70%),#1c1918;color:#FAF9F7}
+.badge{background:linear-gradient(135deg,#E3C384,#C9A060);color:#18181A}.step:before{color:#D9B26F}
 .nw{white-space:nowrap}h1,h2,h3,.tag{text-wrap:balance}p,li{text-wrap:pretty}
 .adv i.xs{font-style:normal}.adv span{color:#F2DDB0}@media(max-width:520px){.adv i.xs,.adv b{display:none}}
 .checks li:before{content:"\2726";width:auto;height:auto;margin-top:0;border-radius:0;background:none;color:#D9B26F;font-size:15px;line-height:1.5;text-shadow:0 0 8px rgba(217,178,111,.45)}
@@ -140,7 +143,7 @@ header.top .hbar{transition:padding .3s}header.top.mini .hbar{padding-block:6px}
 <header class="top"><div class="hbar">
  <a class="logo" href="#start" aria-label="Aufwärtsblick – Startseite"><img class="wm" src="img/wordmark-640.png" width="200" height="48" alt="Aufwärtsblick"></a>
  <button class="menu" id="menuBtn" aria-expanded="false" aria-controls="nav">Menü</button>
- <nav class="main" id="nav"><a href="kalender/" style="color:#9C6347;font-weight:700">Adventskalender</a><a href="#workbooks">Workbooks</a><a href="#ablauf">So funktioniert's</a><a href="#ueber">Über uns</a><a href="#fragen">Fragen</a><a href="#gratis">Gratis</a></nav>
+ <nav class="main" id="nav"><a href="kalender/" style="color:#D9B26F;font-weight:700">Adventskalender</a><a href="#workbooks">Workbooks</a><a href="#ablauf">So funktioniert's</a><a href="#ueber">Über uns</a><a href="#fragen">Fragen</a><a href="#gratis">Gratis</a></nav>
 </div></header>
 <a class="adv" id="adv" href="kalender/" hidden></a>
 
@@ -242,10 +245,10 @@ const VERKAUF_OFFEN = P_IDS => P_IDS.every(id => OFFEN.has(id));
 const BUY = (p, cls, label) => offen(p) ? `<a class="btn ${cls}" href="${DS(p.id)}">${label}</a>` : `<span class="btn ${cls} soon" role="note">Bald erhältlich</span>`;
 const DR = id => "https://drive.google.com/file/d/" + id + "/view";
 const ICON = {
- dl:'<svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="16" fill="#9C6347"/><path d="M17 9v11m-5-5l5 5 5-5M10 24h14" fill="none" stroke="#18181A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
- shield:'<svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="16" fill="#5B6E52"/><path d="M17 8l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10v-5z" fill="none" stroke="#fff" stroke-width="2"/><path d="M13.5 17l2.5 2.5 4.5-4.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>',
- pen:'<svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="16" fill="#18181A"/><path d="M11 23l2-6 9-9 4 4-9 9zM20 10l4 4" fill="none" stroke="#9C6347" stroke-width="2" stroke-linejoin="round"/></svg>',
- book:'<svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="16" fill="#9C6347"/><path d="M9 11c3-1 6-1 8 1 2-2 5-2 8-1v12c-3-1-6-1-8 1-2-2-5-2-8-1z M17 12v12" fill="none" stroke="#18181A" stroke-width="2" stroke-linejoin="round"/></svg>'};
+ dl:'<svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="16" fill="#B98C4A"/><path d="M17 9v11m-5-5l5 5 5-5M10 24h14" fill="none" stroke="#18181A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ shield:'<svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="16" fill="#B98C4A"/><path d="M17 8l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10v-5z" fill="none" stroke="#fff" stroke-width="2"/><path d="M13.5 17l2.5 2.5 4.5-4.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>',
+ pen:'<svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="16" fill="#18181A"/><path d="M11 23l2-6 9-9 4 4-9 9zM20 10l4 4" fill="none" stroke="#B98C4A" stroke-width="2" stroke-linejoin="round"/></svg>',
+ book:'<svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="16" fill="#B98C4A"/><path d="M9 11c3-1 6-1 8 1 2-2 5-2 8-1v12c-3-1-6-1-8 1-2-2-5-2-8-1z M17 12v12" fill="none" stroke="#18181A" stroke-width="2" stroke-linejoin="round"/></svg>'};
 document.getElementById("trust").innerHTML = [["dl","Sofort-Download","PDF direkt nach dem Kauf"],["shield","14 Tage Geld zurück","über Digistore24"],["pen","Drucken oder Tablet","A4, zum Ausfüllen"],["book","Psychologie mit Quellen","verständlich erklärt"]]
  .map(([i,a,b]) => `<div class="t">${ICON[i]}<div><b>${a}</b>${b}</div></div>`).join("");
 document.getElementById("pains").innerHTML = [["Das war wieder peinlich.","Nach jedem Gespräch spielst du alles noch einmal durch und findest deine Fehler."],["Klar, mach ich gern.","Du sagst Ja, obwohl du Nein meinst – und bist abends leer."],["Stell dich nicht so an.","Mit anderen bist du geduldig. Mit dir selbst nie."],["Ich muss erst alles schaffen.","Pausen fühlen sich an, als hättest du sie dir nicht verdient."]]
