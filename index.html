@@ -133,6 +133,8 @@ header.top .hbar{transition:padding .3s}header.top.mini .hbar{padding-block:6px}
 .btn:not(.alt):not(.o):not(.soon):not(.l){background:linear-gradient(135deg,#E3C384,#B98C4A);color:#18181A}
 .free{background:radial-gradient(ellipse 70% 120% at 30% 40%,rgba(185,140,74,.28),rgba(185,140,74,0) 70%),#1c1918;color:#FAF9F7}
 .badge{background:linear-gradient(135deg,#E3C384,#C9A060);color:#18181A}.step:before{color:#D9B26F}
+.himg{margin:0;justify-self:end;width:min(440px,100%);aspect-ratio:4/5;border-radius:22px;overflow:hidden;box-shadow:0 30px 60px -24px rgba(0,0,0,.75),0 0 0 1px rgba(217,178,111,.35)}.himg img{width:100%;height:100%;object-fit:cover;display:block}
+@media(max-width:760px){.himg{justify-self:stretch;width:100%;aspect-ratio:16/11}.himg img{object-position:50% 30%}}
 .hero h1.claim{white-space:nowrap;font-size:clamp(26px,4.4vw,50px);background:linear-gradient(100deg,#F4DFA8,#D9B26F 55%,#B98C4A);-webkit-background-clip:text;background-clip:text;color:transparent}
 @media(max-width:760px){.hero h1.claim{font-size:7.1vw}}
 .solve{margin-top:26px;font-size:17px;max-width:760px}.solve a{color:var(--gold);font-weight:600}
@@ -158,7 +160,7 @@ header.top .hbar{transition:padding .3s}header.top.mini .hbar{padding-block:6px}
    <p class="lead">Du funktionierst für alle, nur nicht für dich? Der innere Kritiker ist laut, und das Nein bleibt im Hals stecken? Unsere Workbooks zeigen dir in 10–15 Minuten am Tag, wie du wieder stark, klar und selbstbewusst wirst. Mit Methoden aus der Psychologie statt „Denk einfach positiv“.</p>
    <ul class="checks"><li>Jeden Tag ein klarer Schritt: Gedanke, Übung, Platz zum Schreiben</li><li>Methoden aus der Psychologie, mit Quellen belegt</li><li>Sofort-Download als PDF, 14 Tage Geld zurück</li></ul>
    <div class="row"><a class="btn" href="#workbooks">Workbooks ansehen</a><a class="btn alt" href="#gratis">Gratis starten</a></div></div>
-  <div class="fan" aria-label="Cover der Workbooks"><img src="img/kritiker-1.jpg" alt="Cover Workbook Leiser Kritiker"><img src="img/feiertage-1.jpg" alt="Cover Feiertags-Survival-Kit"><img src="img/grenzen-1.jpg" alt="Cover Workbook Grenzen ohne Schuld"></div>
+  <figure class="himg"><img src="img/hero-staerke.jpg" srcset="img/hero-staerke-480.jpg 480w, img/hero-staerke.jpg 864w" sizes="(max-width:760px) 92vw, 440px" width="864" height="1080" alt="Lachende Frau geht bei Sonnenuntergang durch ein goldenes Feld"></figure>
  </div></div>
 
  <div class="trust band" style="padding-block:26px"><div class="wrap tgrid" id="trust"></div></div>
