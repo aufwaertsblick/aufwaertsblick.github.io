@@ -230,7 +230,7 @@ const BERLIN = new Date(new Date().toLocaleString("en-US",{timeZone:"Europe/Berl
 const ADVENT = BERLIN.getFullYear()===2026 && BERLIN.getMonth()===11 && (BERLIN.getDate()===21 || BERLIN.getDate()===22);
 const DS = id => "https://www.checkout-ds24.com/product/" + id + (ADVENT && +id===782953 ? "?voucher=ADVENT15" : "");
 /* Produkt-IDs eintragen, deren Kauf-Button sichtbar sein soll (für Digistore-Testkauf bzw. nach Freigabe). */
-const OFFEN = new Set([782952, 783074]);
+const OFFEN = new Set([782951, 782952, 782953, 783074]);
 const offen = p => OFFEN.has(+p.id);
 const VERKAUF_OFFEN = P_IDS => P_IDS.every(id => OFFEN.has(id));
 const BUY = (p, cls, label) => offen(p) ? `<a class="btn ${cls}" href="${DS(p.id)}">${label}</a>` : `<span class="btn ${cls} soon" role="note">Bald erhältlich</span>`;
