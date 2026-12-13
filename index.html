@@ -53,7 +53,7 @@ nav.main{display:flex;gap:22px;font-size:15px}nav.main a{text-decoration:none;op
 .card{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;position:relative}
 .card img{border-radius:3px 8px 8px 3px;box-shadow:0 14px 24px -14px rgba(0,0,0,.55)}
 .card ul{padding-left:1.1em;margin:.4em 0 1em;font-size:15px}.card li{margin:.2em 0}
-.price{font-family:"Inter Tight",Inter,sans-serif;font-size:34px;line-height:1;white-space:nowrap}.price s{font-size:17px;color:var(--mut);margin-left:6px}
+.price{font-family:"Inter Tight",Inter,sans-serif;font-size:34px;line-height:1;white-space:nowrap}.price .was{font-size:15px;color:var(--mut);margin-left:8px}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .badge{display:inline-block;background:var(--gold);color:#18181A;font-size:12.5px;font-weight:600;padding:3px 11px;border-radius:999px;margin-bottom:8px}
 .meta{font-size:13.5px;color:var(--mut)}
@@ -209,7 +209,7 @@ header.top .hbar{transition:padding .3s}header.top.mini .hbar{padding-block:6px}
 <section class="view band" id="v-datenschutz"><div class="doc">
  <h2>Datenschutzerklärung</h2>
  <h3>1. Verantwortlicher</h3><p>Benjamin Arndt, AufwärtsBlick, Klosterstraße 12, 33034 Brakel, aufwaertsblick@gmail.com</p>
- <h3>2. Aufruf dieser Seite</h3><p>Diese Seite setzt selbst keine Cookies, enthält kein Tracking und kein Kontaktformular. Beim Aufruf verarbeitet der technische Anbieter, über den die Seite bereitgestellt wird, technisch notwendige Verbindungsdaten (z. B. IP-Adresse, Zeitpunkt, Browser) zur Auslieferung und Sicherheit der Seite (Art. 6 Abs. 1 lit. f DSGVO). Schriftarten werden direkt von dieser Seite geladen, nicht von Google oder anderen Drittanbietern. Der Adventskalender merkt sich auf deinem Gerät (im lokalen Speicher des Browsers), welche Türchen du schon angesehen hast; diese Information verlässt dein Gerät nicht und du kannst sie jederzeit über die Browser-Einstellungen löschen. Lädst du die Kalender-Erinnerung herunter, wird sie nur in deinem eigenen Kalender gespeichert.</p>
+ <h3>2. Aufruf dieser Seite</h3><p>Diese Seite setzt selbst keine Cookies, enthält kein Tracking und kein Kontaktformular. Die Seite wird bei Netlify, Inc. (512 2nd Street, Suite 200, San Francisco, CA 94107, USA) gehostet. Beim Aufruf verarbeitet Netlify als unser Auftragsverarbeiter technisch notwendige Verbindungsdaten (z. B. IP-Adresse, Zeitpunkt, Browser) zur Auslieferung und Sicherheit der Seite (Art. 6 Abs. 1 lit. f DSGVO). Für die Übermittlung in die USA gelten die EU-Standardvertragsklauseln aus dem Auftragsverarbeitungsvertrag von Netlify (Art. 46 DSGVO). Wird die Seite über aufwaertsblick.github.io aufgerufen, übernimmt das in gleicher Weise GitHub, Inc. (USA). Schriftarten werden direkt von dieser Seite geladen, nicht von Google oder anderen Drittanbietern. Der Adventskalender merkt sich auf deinem Gerät (im lokalen Speicher des Browsers), welche Türchen du schon angesehen hast; diese Information verlässt dein Gerät nicht und du kannst sie jederzeit über die Browser-Einstellungen löschen. Lädst du die Kalender-Erinnerung herunter, wird sie nur in deinem eigenen Kalender gespeichert.</p>
  <h3>3. Kauf über Digistore24</h3><p>Der Verkauf läuft über die Digistore24 GmbH (Hildesheim) als Wiederverkäufer. Digistore24 ist für die Zahlungsabwicklung eigenständig verantwortlich. Wir erhalten Name, E-Mail-Adresse und Bestelldaten zur Vertragsabwicklung und Kundenbetreuung (Art. 6 Abs. 1 lit. b DSGVO) und bewahren sie nach den handels- und steuerrechtlichen Fristen auf.</p>
  <h3>4. Downloads über Google Drive</h3><p>Die PDF-Dateien werden über Google Drive (Google Ireland Ltd.) bereitgestellt. Beim Öffnen eines Download-Links gelten die Datenschutzbestimmungen von Google.</p>
  <h3>5. Instagram</h3><p>Wir betreiben den Instagram-Account @aufwaertsblick (Meta Platforms Ireland Ltd.). Für Seiten-Statistiken sind wir mit Meta gemeinsam verantwortlich (Art. 26 DSGVO).</p>
@@ -283,7 +283,7 @@ const P = [
 ];
 if (ADVENT) { const pk = P.find(p => p.key === "paket"); pk.price = "15 €"; pk.badge = "Adventspreis bis 22.12."; }
 const byKey = k => P.find(p => p.key === k);
-const priceHtml = p => `<div class="price">${p.price}${p.was ? `<s>${p.was}</s>` : ""}</div>`;
+const priceHtml = p => `<div class="price">${p.price}${p.was ? `<span class="was">statt <s>${p.was}</s> einzeln</span>` : ""}</div>`;
 document.getElementById("grid").innerHTML = P.map(p => `
  <article class="card"><a href="#produkt-${p.key}"><img src="img/${p.img}-1.jpg" alt="Cover ${p.name}" loading="lazy"></a>
  <div>${p.badge ? `<span class="badge">${p.badge}</span>` : ""}<h3>${p.name}</h3><p class="meta" style="margin-bottom:.4em">${p.sub}</p>
