@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="img/apple-touch-icon.png"><link rel="canonical" href="https://aufwaertsblick.netlify.app/"><meta name="theme-color" content="#18181A">
-<meta property="og:type" content="website"><meta property="og:locale" content="de_DE"><meta property="og:site_name" content="AufwärtsBlick"><meta property="og:url" content="https://aufwaertsblick.netlify.app/">
-<meta property="og:title" content="AufwärtsBlick – Selbstcoaching-Workbooks für mehr Selbstwert"><meta property="og:description" content="Freundlicher mit dir sein. Klarer Nein sagen. Workbooks mit Psychologie und Quellen, 10–15 Minuten am Tag – plus kostenloser Adventskalender."><meta property="og:image" content="https://aufwaertsblick.netlify.app/img/paket-1.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="1200"><meta name="twitter:card" content="summary_large_image">
-<title>AufwärtsBlick – Selbstcoaching-Workbooks für mehr Selbstwert</title>
+<meta property="og:type" content="website"><meta property="og:locale" content="de_DE"><meta property="og:site_name" content="Aufwärtsblick"><meta property="og:url" content="https://aufwaertsblick.netlify.app/">
+<meta property="og:title" content="Aufwärtsblick – Selbstcoaching-Workbooks für mehr Selbstwert"><meta property="og:description" content="Freundlicher mit dir sein. Klarer Nein sagen. Workbooks mit Psychologie und Quellen, 10–15 Minuten am Tag – plus kostenloser Adventskalender."><meta property="og:image" content="https://aufwaertsblick.netlify.app/img/paket-1.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="1200"><meta name="twitter:card" content="summary_large_image">
+<title>Aufwärtsblick – Selbstcoaching-Workbooks für mehr Selbstwert</title>
 <meta name="description" content="Workbooks zum Ausdrucken oder Ausfüllen am Tablet: freundlicher mit dir sprechen, klarer Nein sagen, gut durch die Feiertage. Psychologie mit Quellen, 10–15 Minuten am Tag.">
 <link rel="preload" href="fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/inter-tight-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css">
@@ -16,7 +16,7 @@
    PICTURE: echte Seiten aus den PDFs als gefächerte Hefte und Blätter-Galerien
    COLOUR and TYPE: Design v3: Weiß/Anthrazit, ein warmer Akzent (Ton), echte Fotos; Inter + Inter Tight
    LAYOUT: Shop-Startseite (Hero, Vertrauen, Probleme, Produkte, Ablauf, Vergleich, Über uns, FAQ) + Produkt-, Danke- und Rechtsseiten als Hash-Ansichten */
-:root{color-scheme:light dark;--bg:light-dark(#FAF9F7,#18211b);--bg2:light-dark(#F1EFEB,#202b23);--card:light-dark(#fff,#243029);--ink:light-dark(#18181A,#EFE8DC);--mut:light-dark(#6E6E73,#b8c3b5);--line:light-dark(#E4E2DE,#36433b);--g:#18181A;--gold:#A0674B;--sal:#5B6E52}
+:root{color-scheme:light dark;--bg:light-dark(#FAF9F7,#18211b);--bg2:light-dark(#F1EFEB,#202b23);--card:light-dark(#fff,#243029);--ink:light-dark(#18181A,#EFE8DC);--mut:light-dark(#6E6E73,#b8c3b5);--line:light-dark(#E4E2DE,#36433b);--g:#18181A;--gold:#9C6347;--sal:#5B6E52}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -101,6 +101,7 @@ header.top{background:color-mix(in srgb,var(--g) 92%,transparent);backdrop-filte
 header.top .hbar{transition:padding .3s}header.top.mini .hbar{padding-block:6px}header.top.mini .mono{width:40px}
 .logo{font-size:24px;letter-spacing:-.01em}.logo .mono{width:50px;height:auto;transition:transform .5s cubic-bezier(.2,.8,.2,1),width .3s;filter:drop-shadow(0 2px 6px rgba(160,103,75,.35))}
 .logo:hover .mono{transform:rotate(-6deg) scale(1.06)}
+.logo .wm{display:block;height:44px;width:auto;transition:filter .3s}.logo:hover .wm{filter:brightness(1.12)}
 .hero{position:relative;background:radial-gradient(900px 480px at 88% 18%,rgba(160,103,75,.38),transparent 62%),radial-gradient(700px 420px at 4% 105%,rgba(91,110,82,.42),transparent 60%),var(--g)}
 .hero:before{content:"";position:absolute;left:-90px;bottom:-110px;width:420px;height:433px;background:url(img/logo-520.png) center/contain no-repeat;opacity:.05;pointer-events:none}
 .hero .wrap{position:relative}
@@ -121,10 +122,10 @@ header.top .hbar{transition:padding .3s}header.top.mini .hbar{padding-block:6px}
 .rv{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:no-preference){.fan img{animation:flt 7s ease-in-out infinite}.fan img:nth-child(2){animation-delay:-2.3s}.fan img:nth-child(3){animation-delay:-4.6s}
 @keyframes flt{0%,100%{translate:0 0}50%{translate:0 -9px}}}
-@media(max-width:760px){.logo{font-size:21px}.logo .mono{width:42px}.hero:before{width:260px;height:268px;left:auto;right:-70px;bottom:-60px}}
+@media(max-width:760px){.logo .wm{height:34px}.logo{font-size:21px}.logo .mono{width:42px}.hero:before{width:260px;height:268px;left:auto;right:-70px;bottom:-60px}}
 /* v5: Adventsleiste, Verkaufsstatus */
 [id]{scroll-margin-top:90px}
-.adv{display:block;background:linear-gradient(90deg,#A0674B,#7d4f39);color:#fff;text-decoration:none;font-size:14.5px;text-align:center;padding:9px 16px}.adv b{font-weight:700}.adv span{text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.adv{display:block;background:linear-gradient(90deg,#9C6347,#7d4f39);color:#fff;text-decoration:none;font-size:14.5px;text-align:center;padding:9px 16px}.adv b{font-weight:700}.adv span{text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 .btn.soon{background:var(--bg2);color:var(--mut);box-shadow:none;cursor:default;border:1.5px dashed var(--line)}.btn.soon:hover{transform:none;filter:none}.btn.soon:after{display:none}
 .soonnote{font-size:14px;background:color-mix(in srgb,var(--sal) 12%,var(--card));border:1px solid color-mix(in srgb,var(--sal) 35%,var(--line));border-radius:12px;padding:12px 14px;margin-top:12px}.soonnote a{font-weight:600}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}}
@@ -132,9 +133,9 @@ header.top .hbar{transition:padding .3s}header.top.mini .hbar{padding-block:6px}
 </head>
 <body>
 <header class="top"><div class="hbar">
- <a class="logo" href="#start"><img class="mono" src="img/logo-160.png" width="50" height="52" alt="AufwärtsBlick Logo"><span>Aufwärts<b>Blick</b></span></a>
+ <a class="logo" href="#start" aria-label="Aufwärtsblick – Startseite"><img class="wm" src="img/wordmark-640.png" width="200" height="48" alt="Aufwärtsblick"></a>
  <button class="menu" id="menuBtn" aria-expanded="false" aria-controls="nav">Menü</button>
- <nav class="main" id="nav"><a href="kalender/" style="color:#A0674B;font-weight:700">Adventskalender</a><a href="#workbooks">Workbooks</a><a href="#ablauf">So funktioniert's</a><a href="#ueber">Über uns</a><a href="#fragen">Fragen</a><a href="#gratis">Gratis</a></nav>
+ <nav class="main" id="nav"><a href="kalender/" style="color:#9C6347;font-weight:700">Adventskalender</a><a href="#workbooks">Workbooks</a><a href="#ablauf">So funktioniert's</a><a href="#ueber">Über uns</a><a href="#fragen">Fragen</a><a href="#gratis">Gratis</a></nav>
 </div></header>
 <a class="adv" id="adv" href="kalender/" hidden></a>
 
@@ -170,8 +171,8 @@ header.top .hbar{transition:padding .3s}header.top.mini .hbar{padding-block:6px}
   <div style="overflow-x:auto;margin-top:22px"><table id="cmp"></table></div></div></div>
 
  <div class="band" id="ueber"><div class="wrap about">
-  <div><h2>Über AufwärtsBlick</h2>
-   <p>AufwärtsBlick ist aus dem Selbstcoaching-Buch „Trotz allem – aufwärts“ entstanden. Auf Instagram erklären wir jeden Tag um 18:30 ein Stück Alltagspsychologie: warum der innere Kritiker so laut ist, warum Nein sagen so schwerfällt und was ein kleiner nächster Schritt sein kann.</p>
+  <div><h2>Über Aufwärtsblick</h2>
+   <p>Aufwärtsblick ist aus dem Selbstcoaching-Buch „Trotz allem – aufwärts“ entstanden. Auf Instagram erklären wir jeden Tag um 18:30 ein Stück Alltagspsychologie: warum der innere Kritiker so laut ist, warum Nein sagen so schwerfällt und was ein kleiner nächster Schritt sein kann.</p>
    <p>Die Workbooks sind die ruhige Fortsetzung davon. Keine großen Versprechen, sondern Übungen, die man an einem gewöhnlichen Dienstagabend wirklich machen kann.</p>
    <a class="btn alt" href="https://www.instagram.com/aufwaertsblick/">@aufwaertsblick auf Instagram</a></div>
   <div class="vals"><div class="val"><b>Ehrlich statt Hochglanz.</b> Wir versprechen keine Heilung und keine Wunder. Wir geben dir Werkzeuge für die Selbstreflexion.</div>
@@ -197,18 +198,18 @@ header.top .hbar{transition:padding .3s}header.top.mini .hbar{padding-block:6px}
 <!-- ============ RECHT ============ -->
 <section class="view band" id="v-impressum"><div class="doc">
  <h2>Impressum</h2>
- <p><b>Angaben gemäß § 5 DDG</b><br>Benjamin Arndt<br>AufwärtsBlick<br>Klosterstraße 12<br>33034 Brakel<br>Deutschland</p>
+ <p><b>Angaben gemäß § 5 DDG</b><br>Benjamin Arndt<br>Aufwärtsblick<br>Klosterstraße 12<br>33034 Brakel<br>Deutschland</p>
  <p><b>Kontakt</b><br>Telefon: 0174 5320898<br>E-Mail: aufwaertsblick@gmail.com</p>
  <p><b>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV:</b> Benjamin Arndt, Anschrift wie oben</p>
  <p><b>Verkauf:</b> Die Produkte werden über die Digistore24 GmbH, St.-Godehard-Straße 32, 31139 Hildesheim, als Wiederverkäufer angeboten. Vertragspartner beim Kauf ist Digistore24.</p>
  <p><b>Verbraucherstreitbeilegung:</b> Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
- <p><b>Hinweis zu den Inhalten:</b> Die Inhalte von AufwärtsBlick dienen der Selbstreflexion und Inspiration. Sie ersetzen keine ärztliche, psychotherapeutische oder sonstige fachliche Beratung oder Behandlung.</p>
- <p><b>Bildnachweis:</b> Abbildungen zeigen Seiten und Cover unserer eigenen Workbooks. Coverfotos: Pexels (pexels.com, Pexels-Lizenz, kommerziell frei nutzbar) – Fotos Nr. 5253698, 29158931, 14829122, 3278757, 5441432. Gestaltung: AufwärtsBlick.</p>
+ <p><b>Hinweis zu den Inhalten:</b> Die Inhalte von Aufwärtsblick dienen der Selbstreflexion und Inspiration. Sie ersetzen keine ärztliche, psychotherapeutische oder sonstige fachliche Beratung oder Behandlung.</p>
+ <p><b>Bildnachweis:</b> Abbildungen zeigen Seiten und Cover unserer eigenen Workbooks. Coverfotos: Pexels (pexels.com, Pexels-Lizenz, kommerziell frei nutzbar) – Fotos Nr. 5253698, 29158931, 14829122, 3278757, 5441432. Gestaltung: Aufwärtsblick.</p>
  <p><a class="btn alt" href="#start">Zurück zum Shop</a></p></div></section>
 
 <section class="view band" id="v-datenschutz"><div class="doc">
  <h2>Datenschutzerklärung</h2>
- <h3>1. Verantwortlicher</h3><p>Benjamin Arndt, AufwärtsBlick, Klosterstraße 12, 33034 Brakel, aufwaertsblick@gmail.com</p>
+ <h3>1. Verantwortlicher</h3><p>Benjamin Arndt, Aufwärtsblick, Klosterstraße 12, 33034 Brakel, aufwaertsblick@gmail.com</p>
  <h3>2. Aufruf dieser Seite</h3><p>Diese Seite setzt selbst keine Cookies, enthält kein Tracking und kein Kontaktformular. Die Seite wird bei Netlify, Inc. (512 2nd Street, Suite 200, San Francisco, CA 94107, USA) gehostet. Beim Aufruf verarbeitet Netlify als unser Auftragsverarbeiter technisch notwendige Verbindungsdaten (z. B. IP-Adresse, Zeitpunkt, Browser) zur Auslieferung und Sicherheit der Seite (Art. 6 Abs. 1 lit. f DSGVO). Für die Übermittlung in die USA gelten die EU-Standardvertragsklauseln aus dem Auftragsverarbeitungsvertrag von Netlify (Art. 46 DSGVO). Wird die Seite über aufwaertsblick.github.io aufgerufen, übernimmt das in gleicher Weise GitHub, Inc. (USA). Schriftarten werden direkt von dieser Seite geladen, nicht von Google oder anderen Drittanbietern. Der Adventskalender merkt sich auf deinem Gerät (im lokalen Speicher des Browsers), welche Türchen du schon angesehen hast; diese Information verlässt dein Gerät nicht und du kannst sie jederzeit über die Browser-Einstellungen löschen. Lädst du die Kalender-Erinnerung herunter, wird sie nur in deinem eigenen Kalender gespeichert.</p>
  <h3>3. Kauf über Digistore24</h3><p>Der Verkauf läuft über die Digistore24 GmbH (Hildesheim) als Wiederverkäufer. Digistore24 ist für die Zahlungsabwicklung eigenständig verantwortlich. Wir erhalten Name, E-Mail-Adresse und Bestelldaten zur Vertragsabwicklung und Kundenbetreuung (Art. 6 Abs. 1 lit. b DSGVO) und bewahren sie nach den handels- und steuerrechtlichen Fristen auf.</p>
  <h3>4. Downloads über Google Drive</h3><p>Die PDF-Dateien werden über Google Drive (Google Ireland Ltd.) bereitgestellt. Beim Öffnen eines Download-Links gelten die Datenschutzbestimmungen von Google.</p>
@@ -219,25 +220,27 @@ header.top .hbar{transition:padding .3s}header.top.mini .hbar{padding-block:6px}
 </main>
 
 <footer class="band" style="padding-block:40px"><div class="wrap">
- <div class="fcols"><div><div class="logo" style="color:#FAF9F7;margin-bottom:10px"><img class="mono" src="img/logo-160.png" width="60" height="62" alt=""><span>Aufwärts<b>Blick</b></span></div><p>Selbstcoaching-Workbooks für mehr Selbstwert im Alltag. Jeden Tag um 18:30 ein Impuls auf Instagram.</p></div>
+ <div class="fcols"><div><div class="logo" style="margin-bottom:12px"><img class="wm" src="img/wordmark-640.png" width="200" height="48" alt="Aufwärtsblick"></div><p>Selbstcoaching-Workbooks für mehr Selbstwert im Alltag. Jeden Tag um 18:30 ein Impuls auf Instagram.</p></div>
  <div><h4>Shop</h4><ul><li><a href="#produkt-leiser-kritiker">Leiser Kritiker</a></li><li><a href="#produkt-grenzen">Grenzen ohne Schuld</a></li><li><a href="#produkt-paket">Selbstwert-Paket</a></li><li><a href="#produkt-feiertage">Feiertags-Survival-Kit</a></li></ul></div>
  <div><h4>Service</h4><ul><li><a href="#fragen">Häufige Fragen</a></li><li><a href="#impressum">Impressum</a></li><li><a href="#datenschutz">Datenschutz</a></li><li>Kontakt: aufwaertsblick@gmail.com</li></ul></div></div>
- <div class="copy">© 2026 AufwärtsBlick · Benjamin Arndt · Klosterstraße 12 · 33034 Brakel</div></div></footer>
+ <div class="copy">© 2026 Aufwärtsblick · Benjamin Arndt · Klosterstraße 12 · 33034 Brakel</div></div></footer>
 
 <script>
 {
 const BERLIN = new Date(new Date().toLocaleString("en-US",{timeZone:"Europe/Berlin"}));
 const ADVENT = BERLIN.getFullYear()===2026 && BERLIN.getMonth()===11 && (BERLIN.getDate()===21 || BERLIN.getDate()===22);
 const DS = id => "https://www.checkout-ds24.com/product/" + id + (ADVENT && +id===782953 ? "?voucher=ADVENT15" : "");
-/* VERKAUF_OFFEN auf true setzen, sobald Digistore24 die Produkte freigegeben hat (approval_status). */
-const VERKAUF_OFFEN = false;
-const BUY = (p, cls, label) => VERKAUF_OFFEN ? `<a class="btn ${cls}" href="${DS(p.id)}">${label}</a>` : `<span class="btn ${cls} soon" role="note">Bald erhältlich</span>`;
+/* Produkt-IDs eintragen, deren Kauf-Button sichtbar sein soll (für Digistore-Testkauf bzw. nach Freigabe). */
+const OFFEN = new Set([]); // nach SIM-Aktivierung: 782951, 782952, 782953, 783074
+const offen = p => OFFEN.has(+p.id);
+const VERKAUF_OFFEN = P_IDS => P_IDS.every(id => OFFEN.has(id));
+const BUY = (p, cls, label) => offen(p) ? `<a class="btn ${cls}" href="${DS(p.id)}">${label}</a>` : `<span class="btn ${cls} soon" role="note">Bald erhältlich</span>`;
 const DR = id => "https://drive.google.com/file/d/" + id + "/view";
 const ICON = {
- dl:'<svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="16" fill="#A0674B"/><path d="M17 9v11m-5-5l5 5 5-5M10 24h14" fill="none" stroke="#18181A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ dl:'<svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="16" fill="#9C6347"/><path d="M17 9v11m-5-5l5 5 5-5M10 24h14" fill="none" stroke="#18181A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
  shield:'<svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="16" fill="#5B6E52"/><path d="M17 8l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10v-5z" fill="none" stroke="#fff" stroke-width="2"/><path d="M13.5 17l2.5 2.5 4.5-4.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>',
- pen:'<svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="16" fill="#18181A"/><path d="M11 23l2-6 9-9 4 4-9 9zM20 10l4 4" fill="none" stroke="#A0674B" stroke-width="2" stroke-linejoin="round"/></svg>',
- book:'<svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="16" fill="#A0674B"/><path d="M9 11c3-1 6-1 8 1 2-2 5-2 8-1v12c-3-1-6-1-8 1-2-2-5-2-8-1z M17 12v12" fill="none" stroke="#18181A" stroke-width="2" stroke-linejoin="round"/></svg>'};
+ pen:'<svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="16" fill="#18181A"/><path d="M11 23l2-6 9-9 4 4-9 9zM20 10l4 4" fill="none" stroke="#9C6347" stroke-width="2" stroke-linejoin="round"/></svg>',
+ book:'<svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="16" fill="#9C6347"/><path d="M9 11c3-1 6-1 8 1 2-2 5-2 8-1v12c-3-1-6-1-8 1-2-2-5-2-8-1z M17 12v12" fill="none" stroke="#18181A" stroke-width="2" stroke-linejoin="round"/></svg>'};
 document.getElementById("trust").innerHTML = [["dl","Sofort-Download","PDF direkt nach dem Kauf"],["shield","14 Tage Geld zurück","über Digistore24"],["pen","Drucken oder Tablet","A4, zum Ausfüllen"],["book","Psychologie mit Quellen","verständlich erklärt"]]
  .map(([i,a,b]) => `<div class="t">${ICON[i]}<div><b>${a}</b>${b}</div></div>`).join("");
 document.getElementById("pains").innerHTML = [["Das war wieder peinlich.","Nach jedem Gespräch spielst du alles noch einmal durch und findest deine Fehler."],["Klar, mach ich gern.","Du sagst Ja, obwohl du Nein meinst – und bist abends leer."],["Stell dich nicht so an.","Mit anderen bist du geduldig. Mit dir selbst nie."],["Ich muss erst alles schaffen.","Pausen fühlen sich an, als hättest du sie dir nicht verdient."]]
@@ -290,8 +293,8 @@ document.getElementById("grid").innerHTML = P.map(p => `
  <ul>${p.short.map(s => `<li>${s}</li>`).join("")}</ul>
  <div class="row" style="justify-content:space-between">${priceHtml(p)}<div class="row"><a class="btn alt sm" href="#produkt-${p.key}">Ansehen</a>${BUY(p,"sm","Kaufen")}</div></div></div></article>`).join("");
 
+if (!VERKAUF_OFFEN([782951,782952,782953,783074])) document.getElementById("soonGrid").hidden = false;
 const rows = [["Thema","Innerer Kritiker","Grenzen setzen","Beide + Tracker","Feiertage"],["Umfang","14 Tage · 26 S.","10 Tage · 21 S.","24 Tage · 67 S.","15 Seiten"],["Zeit pro Tag","10–15 Min.","10–15 Min.","10–15 Min.","ca. 30 Min. vorab"],["Extras","Übersetzungshilfe, Notfallkarte, Tagebuch","Satzbank, Gesprächsplan, Protokoll","alle + Tracker 2027","Notfallkarte, Absprache-Plan, Hilfsangebote"],["Preis","12 €","12 €","19 €","9 €"]];
-if (!VERKAUF_OFFEN) document.getElementById("soonGrid").hidden = false;
 { const d = BERLIN.getDate(); if (BERLIN.getFullYear() === 2026 && BERLIN.getMonth() === 11 && d >= 5 && d <= 24) { const a = document.getElementById("adv"); a.innerHTML = `🎁 <b>Adventskalender:</b> Türchen ${d} ist offen – kostenlos. <span>Jetzt öffnen</span>`; a.hidden = false; } }
 document.getElementById("cmp").innerHTML = `<thead><tr><th></th>${["Leiser Kritiker","Grenzen ohne Schuld","Selbstwert-Paket","Feiertags-Kit"].map(h => `<th>${h}</th>`).join("")}</tr></thead><tbody>` +
  rows.map(r => `<tr><td><b>${r[0]}</b></td>${r.slice(1).map(c => `<td>${c}</td>`).join("")}</tr>`).join("") +
@@ -320,7 +323,7 @@ function produkt(p) {
   <div class="box" style="margin-top:18px"><h3>Methoden und Quellen</h3><p style="margin:0">${p.method}</p></div></div>
  <aside class="buybox">${priceHtml(p)}<p class="meta" style="margin-top:6px">${p.days} · PDF · ${p.pages} Seiten · Sofort-Download</p>
   <div class="note" style="margin-top:10px"><b>Du erhältst:</b> ${p.files.map(f => f[0]).join(", ")}. Digitaler Download, kein Versand. Den Download-Link bekommst du direkt nach der Zahlung auf der Danke-Seite und per E-Mail von Digistore24.</div>
-  ${VERKAUF_OFFEN ? `<a class="btn" style="width:100%;margin-top:8px" href="${DS(p.id)}">Jetzt kaufen</a>` : `<span class="btn soon" style="width:100%;margin-top:8px">Bald erhältlich</span><div class="soonnote">Der Kauf wird gerade bei Digistore24 freigeschaltet. Bis dahin: <a href="#gratis">Starter-Set gratis</a> · <a href="kalender/">Adventskalender</a></div>`}
+  ${offen(p) ? `<a class="btn" style="width:100%;margin-top:8px" href="${DS(p.id)}">Jetzt kaufen</a>` : `<span class="btn soon" style="width:100%;margin-top:8px">Bald erhältlich</span><div class="soonnote">Der Kauf wird gerade bei Digistore24 freigeschaltet. Bis dahin: <a href="#gratis">Starter-Set gratis</a> · <a href="kalender/">Adventskalender</a></div>`}
   <ul><li>Sichere Zahlung über Digistore24</li><li>14 Tage Geld zurück</li><li>Rechnung per E-Mail</li><li>Zum Ausdrucken oder am Tablet</li></ul>
   ${pair ? `<div class="note" style="margin-top:18px"><b>Passt gut dazu:</b> <a href="#produkt-${pair.key}">${pair.name}</a> – ${pair.price}</div>` : ""}</aside></div>
  <div class="mbar">${priceHtml(p)}${BUY(p,"","Jetzt kaufen")}</div>
