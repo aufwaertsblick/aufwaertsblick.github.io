@@ -229,9 +229,11 @@ header.top .hbar{transition:padding .3s}header.top.mini .hbar{padding-block:6px}
 const BERLIN = new Date(new Date().toLocaleString("en-US",{timeZone:"Europe/Berlin"}));
 const ADVENT = BERLIN.getFullYear()===2026 && BERLIN.getMonth()===11 && (BERLIN.getDate()===21 || BERLIN.getDate()===22);
 const DS = id => "https://www.checkout-ds24.com/product/" + id + (ADVENT && +id===782953 ? "?voucher=ADVENT15" : "");
-/* VERKAUF_OFFEN auf true setzen, sobald Digistore24 die Produkte freigegeben hat (approval_status). */
-const VERKAUF_OFFEN = false;
-const BUY = (p, cls, label) => VERKAUF_OFFEN ? `<a class="btn ${cls}" href="${DS(p.id)}">${label}</a>` : `<span class="btn ${cls} soon" role="note">Bald erhältlich</span>`;
+/* Produkt-IDs eintragen, deren Kauf-Button sichtbar sein soll (für Digistore-Testkauf bzw. nach Freigabe). */
+const OFFEN = new Set([782952, 783074]);
+const offen = p => OFFEN.has(+p.id);
+const VERKAUF_OFFEN = P_IDS => P_IDS.every(id => OFFEN.has(id));
+const BUY = (p, cls, label) => offen(p) ? `<a class="btn ${cls}" href="${DS(p.id)}">${label}</a>` : `<span class="btn ${cls} soon" role="note">Bald erhältlich</span>`;
 const DR = id => "https://drive.google.com/file/d/" + id + "/view";
 const ICON = {
  dl:'<svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="16" fill="#A0674B"/><path d="M17 9v11m-5-5l5 5 5-5M10 24h14" fill="none" stroke="#18181A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
@@ -291,7 +293,7 @@ document.getElementById("grid").innerHTML = P.map(p => `
  <div class="row" style="justify-content:space-between">${priceHtml(p)}<div class="row"><a class="btn alt sm" href="#produkt-${p.key}">Ansehen</a>${BUY(p,"sm","Kaufen")}</div></div></div></article>`).join("");
 
 const rows = [["Thema","Innerer Kritiker","Grenzen setzen","Beide + Tracker","Feiertage"],["Umfang","14 Tage · 26 S.","10 Tage · 21 S.","24 Tage · 66 S.","15 Seiten"],["Zeit pro Tag","10–15 Min.","10–15 Min.","10–15 Min.","ca. 30 Min. vorab"],["Extras","Übersetzungshilfe, Notfallkarte, Tagebuch","Satzbank, Gesprächsplan, Protokoll","alle + Tracker 2027","Notfallkarte, Absprache-Plan, Hilfsangebote"],["Preis","12 €","12 €","19 €","9 €"]];
-if (!VERKAUF_OFFEN) document.getElementById("soonGrid").hidden = false;
+if (!VERKAUF_OFFEN([782951,782952,782953,783074])) document.getElementById("soonGrid").hidden = false;
 { const d = BERLIN.getDate(); if (BERLIN.getFullYear() === 2026 && BERLIN.getMonth() === 11 && d >= 5 && d <= 24) { const a = document.getElementById("adv"); a.innerHTML = `🎁 <b>Adventskalender:</b> Türchen ${d} ist offen – kostenlos. <span>Jetzt öffnen</span>`; a.hidden = false; } }
 document.getElementById("cmp").innerHTML = `<thead><tr><th></th>${["Leiser Kritiker","Grenzen ohne Schuld","Selbstwert-Paket","Feiertags-Kit"].map(h => `<th>${h}</th>`).join("")}</tr></thead><tbody>` +
  rows.map(r => `<tr><td><b>${r[0]}</b></td>${r.slice(1).map(c => `<td>${c}</td>`).join("")}</tr>`).join("") +
@@ -320,7 +322,7 @@ function produkt(p) {
   <div class="box" style="margin-top:18px"><h3>Methoden und Quellen</h3><p style="margin:0">${p.method}</p></div></div>
  <aside class="buybox">${priceHtml(p)}<p class="meta" style="margin-top:6px">${p.days} · PDF · ${p.pages} Seiten · Sofort-Download</p>
   <div class="note" style="margin-top:10px"><b>Du erhältst:</b> ${p.files.map(f => f[0]).join(", ")}. Digitaler Download, kein Versand. Den Download-Link bekommst du direkt nach der Zahlung auf der Danke-Seite und per E-Mail von Digistore24.</div>
-  ${VERKAUF_OFFEN ? `<a class="btn" style="width:100%;margin-top:8px" href="${DS(p.id)}">Jetzt kaufen</a>` : `<span class="btn soon" style="width:100%;margin-top:8px">Bald erhältlich</span><div class="soonnote">Der Kauf wird gerade bei Digistore24 freigeschaltet. Bis dahin: <a href="#gratis">Starter-Set gratis</a> · <a href="kalender/">Adventskalender</a></div>`}
+  ${offen(p) ? `<a class="btn" style="width:100%;margin-top:8px" href="${DS(p.id)}">Jetzt kaufen</a>` : `<span class="btn soon" style="width:100%;margin-top:8px">Bald erhältlich</span><div class="soonnote">Der Kauf wird gerade bei Digistore24 freigeschaltet. Bis dahin: <a href="#gratis">Starter-Set gratis</a> · <a href="kalender/">Adventskalender</a></div>`}
   <ul><li>Sichere Zahlung über Digistore24</li><li>14 Tage Geld zurück</li><li>Rechnung per E-Mail</li><li>Zum Ausdrucken oder am Tablet</li></ul>
   ${pair ? `<div class="note" style="margin-top:18px"><b>Passt gut dazu:</b> <a href="#produkt-${pair.key}">${pair.name}</a> – ${pair.price}</div>` : ""}</aside></div>
  <div class="mbar">${priceHtml(p)}${BUY(p,"","Jetzt kaufen")}</div>
