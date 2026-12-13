@@ -144,7 +144,7 @@ header.top .hbar{transition:padding .3s}header.top.mini .hbar{padding-block:6px}
  <div class="hero band"><div class="wrap hgrid">
   <div><h1>Freundlicher mit dir sein. Klarer Nein sagen.</h1>
    <p class="lead">Workbooks zum Ausdrucken oder Ausfüllen am Tablet. Psychologie verständlich erklärt, 10–15 Minuten am Tag, ohne „Denk einfach positiv“.</p>
-   <ul class="checks"><li>Jeder Tag: ein Gedanke, eine Übung, Platz zum Schreiben</li><li>Methoden mit Quellen – zum Beispiel Selbstmitgefühl nach Kristin Neff</li><li>Sofort-Download als PDF, 60 Tage Geld zurück</li></ul>
+   <ul class="checks"><li>Jeder Tag: ein Gedanke, eine Übung, Platz zum Schreiben</li><li>Methoden mit Quellen – zum Beispiel Selbstmitgefühl nach Kristin Neff</li><li>Sofort-Download als PDF, 14 Tage Geld zurück</li></ul>
    <div class="row"><a class="btn" href="#workbooks">Workbooks ansehen</a><a class="btn alt" href="#gratis">Gratis starten</a></div></div>
   <div class="fan" aria-label="Cover der Workbooks"><img src="img/kritiker-1.jpg" alt="Cover Workbook Leiser Kritiker"><img src="img/feiertage-1.jpg" alt="Cover Feiertags-Survival-Kit"><img src="img/grenzen-1.jpg" alt="Cover Workbook Grenzen ohne Schuld"></div>
  </div></div>
@@ -238,7 +238,7 @@ const ICON = {
  shield:'<svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="16" fill="#5B6E52"/><path d="M17 8l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10v-5z" fill="none" stroke="#fff" stroke-width="2"/><path d="M13.5 17l2.5 2.5 4.5-4.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>',
  pen:'<svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="16" fill="#18181A"/><path d="M11 23l2-6 9-9 4 4-9 9zM20 10l4 4" fill="none" stroke="#A0674B" stroke-width="2" stroke-linejoin="round"/></svg>',
  book:'<svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="16" fill="#A0674B"/><path d="M9 11c3-1 6-1 8 1 2-2 5-2 8-1v12c-3-1-6-1-8 1-2-2-5-2-8-1z M17 12v12" fill="none" stroke="#18181A" stroke-width="2" stroke-linejoin="round"/></svg>'};
-document.getElementById("trust").innerHTML = [["dl","Sofort-Download","PDF direkt nach dem Kauf"],["shield","60 Tage Geld zurück","über Digistore24"],["pen","Drucken oder Tablet","A4, zum Ausfüllen"],["book","Psychologie mit Quellen","verständlich erklärt"]]
+document.getElementById("trust").innerHTML = [["dl","Sofort-Download","PDF direkt nach dem Kauf"],["shield","14 Tage Geld zurück","über Digistore24"],["pen","Drucken oder Tablet","A4, zum Ausfüllen"],["book","Psychologie mit Quellen","verständlich erklärt"]]
  .map(([i,a,b]) => `<div class="t">${ICON[i]}<div><b>${a}</b>${b}</div></div>`).join("");
 document.getElementById("pains").innerHTML = [["Das war wieder peinlich.","Nach jedem Gespräch spielst du alles noch einmal durch und findest deine Fehler."],["Klar, mach ich gern.","Du sagst Ja, obwohl du Nein meinst – und bist abends leer."],["Stell dich nicht so an.","Mit anderen bist du geduldig. Mit dir selbst nie."],["Ich muss erst alles schaffen.","Pausen fühlen sich an, als hättest du sie dir nicht verdient."]]
  .map(([q,t]) => `<div class="pain"><q>${q}</q><span class="meta">${t}</span></div>`).join("");
@@ -302,7 +302,7 @@ const FAQ = [
  ["Wie komme ich nach dem Kauf an die Datei?","Direkt nach der Zahlung leitet dich Digistore24 auf eine Danke-Seite mit dem Download-Button. Zusätzlich bekommst du eine Bestätigungsmail von Digistore24 mit allen Bestelldaten."],
  ["Brauche ich einen Drucker?","Nein. Du kannst auch in ein Notizbuch schreiben und das Heft am Handy oder Tablet lesen. Viele mögen aber das Ausdrucken – Schreiben mit der Hand wirkt oft ruhiger."],
  ["Ist das eine Therapie?","Nein. Die Workbooks sind Selbstcoaching-Material zur Selbstreflexion. Sie stellen keine Diagnose und ersetzen keine ärztliche oder psychotherapeutische Behandlung. In jedem Heft stehen Hilfsnummern für schwere Momente."],
- ["Was, wenn mir das Heft nicht hilft?","Du hast 60 Tage Geld-zurück-Garantie über Digistore24. Ein kurzer Antrag über den Link in deiner Bestellmail reicht."],
+ ["Was, wenn mir das Heft nicht hilft?","Du hast 14 Tage Geld-zurück-Garantie über Digistore24. Ein kurzer Antrag über den Link in deiner Bestellmail reicht."],
  ["Wie kann ich bezahlen und bekomme ich eine Rechnung?","Die Zahlung läuft über Digistore24 mit den dort angebotenen Zahlungsarten, zum Beispiel PayPal oder Kreditkarte. Die Rechnung stellt Digistore24 aus und schickt sie dir per E-Mail."],
  ["Wie viel Zeit brauche ich?","Meist 10 bis 15 Minuten am Tag. Fällt ein Tag aus, machst du am nächsten weiter – Perfektion ist ausdrücklich nicht gefragt."],
  ["Ich habe eine Frage, die hier nicht steht.","Schreib uns an aufwaertsblick@gmail.com. Wir antworten in der Regel innerhalb von 24 Stunden."]];
@@ -321,7 +321,7 @@ function produkt(p) {
  <aside class="buybox">${priceHtml(p)}<p class="meta" style="margin-top:6px">${p.days} · PDF · ${p.pages} Seiten · Sofort-Download</p>
   <div class="note" style="margin-top:10px"><b>Du erhältst:</b> ${p.files.map(f => f[0]).join(", ")}. Digitaler Download, kein Versand. Den Download-Link bekommst du direkt nach der Zahlung auf der Danke-Seite und per E-Mail von Digistore24.</div>
   ${VERKAUF_OFFEN ? `<a class="btn" style="width:100%;margin-top:8px" href="${DS(p.id)}">Jetzt kaufen</a>` : `<span class="btn soon" style="width:100%;margin-top:8px">Bald erhältlich</span><div class="soonnote">Der Kauf wird gerade bei Digistore24 freigeschaltet. Bis dahin: <a href="#gratis">Starter-Set gratis</a> · <a href="kalender/">Adventskalender</a></div>`}
-  <ul><li>Sichere Zahlung über Digistore24</li><li>60 Tage Geld zurück</li><li>Rechnung per E-Mail</li><li>Zum Ausdrucken oder am Tablet</li></ul>
+  <ul><li>Sichere Zahlung über Digistore24</li><li>14 Tage Geld zurück</li><li>Rechnung per E-Mail</li><li>Zum Ausdrucken oder am Tablet</li></ul>
   ${pair ? `<div class="note" style="margin-top:18px"><b>Passt gut dazu:</b> <a href="#produkt-${pair.key}">${pair.name}</a> – ${pair.price}</div>` : ""}</aside></div>
  <div class="mbar">${priceHtml(p)}${BUY(p,"","Jetzt kaufen")}</div>
  <p class="meta" style="margin-top:28px">Selbstcoaching-Material zur Selbstreflexion, kein Ersatz für ärztliche oder psychotherapeutische Behandlung. In Krisen: TelefonSeelsorge 0800 111 0 111. Verkauf über die Digistore24 GmbH als Wiederverkäufer.</p>`;
@@ -332,7 +332,7 @@ function danke(p) {
  <div class="dl">${p.files.map(f => `<a class="btn" href="${DR(f[1])}">${f[0]} öffnen</a>`).join("")}</div>
  <h3>So geht es weiter</h3><ol><li>Klick auf den Button. Die Datei öffnet sich in Google Drive – dort oben rechts auf „Herunterladen“ tippen.</li><li>Speichere die PDF auf deinem Handy, Tablet oder Computer oder druck sie aus.</li><li>Zusätzlich bekommst du von Digistore24 eine Bestätigungsmail mit allen Bestelldaten und deiner Rechnung.</li><li>Starte mit der ersten Seite – 10 bis 15 Minuten reichen.</li></ol>
  <p class="note"><b>Die Abbuchung erfolgt durch Digistore24.</b> Auf deinem Konto- oder Kreditkartenauszug erscheint deshalb „Digistore24“.</p>
- <h3>Fragen oder Probleme?</h3><p>Schreib uns an <b>aufwaertsblick@gmail.com</b> – wir antworten in der Regel innerhalb von 24 Stunden. Du hast 60 Tage Geld-zurück-Garantie über Digistore24.</p>
+ <h3>Fragen oder Probleme?</h3><p>Schreib uns an <b>aufwaertsblick@gmail.com</b> – wir antworten in der Regel innerhalb von 24 Stunden. Du hast 14 Tage Geld-zurück-Garantie über Digistore24.</p>
  <p class="meta">Selbstcoaching-Material, kein Ersatz für ärztliche oder psychotherapeutische Behandlung. In Krisen: TelefonSeelsorge 0800 111 0 111.</p>
  <p><a class="btn alt" href="#start">Zum Shop</a></p>`;
 }
