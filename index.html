@@ -133,6 +133,9 @@ header.top .hbar{transition:padding .3s}header.top.mini .hbar{padding-block:6px}
 .btn:not(.alt):not(.o):not(.soon):not(.l){background:linear-gradient(135deg,#E3C384,#B98C4A);color:#18181A}
 .free{background:radial-gradient(ellipse 70% 120% at 30% 40%,rgba(185,140,74,.28),rgba(185,140,74,0) 70%),#1c1918;color:#FAF9F7}
 .badge{background:linear-gradient(135deg,#E3C384,#C9A060);color:#18181A}.step:before{color:#D9B26F}
+.hero h1.claim{white-space:nowrap;font-size:clamp(26px,4.4vw,50px);background:linear-gradient(100deg,#F4DFA8,#D9B26F 55%,#B98C4A);-webkit-background-clip:text;background-clip:text;color:transparent}
+@media(max-width:760px){.hero h1.claim{font-size:7.1vw}}
+.solve{margin-top:26px;font-size:17px;max-width:760px}.solve a{color:var(--gold);font-weight:600}
 .nw{white-space:nowrap}h1,h2,h3,.tag{text-wrap:balance}p,li{text-wrap:pretty}
 .adv i.xs{font-style:normal}.adv span{color:#F2DDB0}@media(max-width:520px){.adv i.xs,.adv b{display:none}}
 .checks li:before{content:"\2726";width:auto;height:auto;margin-top:0;border-radius:0;background:none;color:#D9B26F;font-size:15px;line-height:1.5;text-shadow:0 0 8px rgba(217,178,111,.45)}
@@ -151,8 +154,8 @@ header.top .hbar{transition:padding .3s}header.top.mini .hbar{padding-block:6px}
 <!-- ============ START ============ -->
 <section class="view" id="v-start">
  <div class="hero band"><div class="wrap hgrid">
-  <div><h1><span class="nw">Trotz allem</span><br><span class="nw">aufwärts.</span></h1>
-   <p class="lead">Workbooks für mehr Stärke, Mut und Klarheit. Psychologie verständlich erklärt, 10–15 Minuten am Tag. Kein „Denk einfach positiv“, sondern echte Schritte nach vorn.</p>
+  <div><h1 class="claim">Trotz allem aufwärts.</h1>
+   <p class="lead">Du funktionierst für alle, nur nicht für dich? Der innere Kritiker ist laut, und das Nein bleibt im Hals stecken? Unsere Workbooks zeigen dir in 10–15 Minuten am Tag, wie du wieder stark, klar und selbstbewusst wirst. Mit Methoden aus der Psychologie statt „Denk einfach positiv“.</p>
    <ul class="checks"><li>Jeden Tag ein klarer Schritt: Gedanke, Übung, Platz zum Schreiben</li><li>Methoden aus der Psychologie, mit Quellen belegt</li><li>Sofort-Download als PDF, 14 Tage Geld zurück</li></ul>
    <div class="row"><a class="btn" href="#workbooks">Workbooks ansehen</a><a class="btn alt" href="#gratis">Gratis starten</a></div></div>
   <div class="fan" aria-label="Cover der Workbooks"><img src="img/kritiker-1.jpg" alt="Cover Workbook Leiser Kritiker"><img src="img/feiertage-1.jpg" alt="Cover Feiertags-Survival-Kit"><img src="img/grenzen-1.jpg" alt="Cover Workbook Grenzen ohne Schuld"></div>
@@ -162,7 +165,8 @@ header.top .hbar{transition:padding .3s}header.top.mini .hbar{padding-block:6px}
 
  <div class="band"><div class="wrap"><h2>Kennst du das?</h2>
   <p class="lead">Wenn du dich in einem dieser Sätze wiedererkennst: Das ist keine Schwäche, sondern dein Startpunkt. Genau hier beginnt der Weg nach oben.</p>
-  <div class="pains" id="pains"></div></div></div>
+  <div class="pains" id="pains"></div>
+  <p class="solve"><b>Die gute Nachricht:</b> Das lässt sich trainieren. Mit <a href="#produkt-leiser-kritiker">Leiser Kritiker</a> machst du die strenge innere Stimme leiser, mit <a href="#produkt-grenzen">Grenzen ohne Schuld</a> lernst du, klar Nein zu sagen, ohne dich danach schlecht zu fühlen.</p></div></div>
 
  <div class="band" id="workbooks" style="background:var(--bg2)"><div class="wrap"><h2>Die Workbooks</h2>
   <p class="lead">Jedes Heft ist ein Trainingsplan für deine innere Stärke: kleine Etappen, klare Übungen, sichtbare Fortschritte. Blättere rein, bevor du kaufst.</p>
@@ -245,10 +249,10 @@ const VERKAUF_OFFEN = P_IDS => P_IDS.every(id => OFFEN.has(id));
 const BUY = (p, cls, label) => offen(p) ? `<a class="btn ${cls}" href="${DS(p.id)}">${label}</a>` : `<span class="btn ${cls} soon" role="note">Bald erhältlich</span>`;
 const DR = id => "https://drive.google.com/file/d/" + id + "/view";
 const ICON = {
- dl:'<svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="16" fill="#B98C4A"/><path d="M17 9v11m-5-5l5 5 5-5M10 24h14" fill="none" stroke="#18181A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
- shield:'<svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="16" fill="#B98C4A"/><path d="M17 8l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10v-5z" fill="none" stroke="#fff" stroke-width="2"/><path d="M13.5 17l2.5 2.5 4.5-4.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>',
- pen:'<svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="16" fill="#18181A"/><path d="M11 23l2-6 9-9 4 4-9 9zM20 10l4 4" fill="none" stroke="#B98C4A" stroke-width="2" stroke-linejoin="round"/></svg>',
- book:'<svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="16" fill="#B98C4A"/><path d="M9 11c3-1 6-1 8 1 2-2 5-2 8-1v12c-3-1-6-1-8 1-2-2-5-2-8-1z M17 12v12" fill="none" stroke="#18181A" stroke-width="2" stroke-linejoin="round"/></svg>'};
+ dl:'<svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="16" fill="#18181A"/><path d="M17 9v11m-5-5l5 5 5-5M10 24h14" fill="none" stroke="#D9B26F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ shield:'<svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="16" fill="#18181A"/><path d="M17 8l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10v-5z" fill="none" stroke="#D9B26F" stroke-width="2"/><path d="M13.5 17l2.5 2.5 4.5-4.5" fill="none" stroke="#D9B26F" stroke-width="2" stroke-linecap="round"/></svg>',
+ pen:'<svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="16" fill="#18181A"/><path d="M11 23l2-6 9-9 4 4-9 9zM20 10l4 4" fill="none" stroke="#D9B26F" stroke-width="2" stroke-linejoin="round"/></svg>',
+ book:'<svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="16" fill="#18181A"/><path d="M9 11c3-1 6-1 8 1 2-2 5-2 8-1v12c-3-1-6-1-8 1-2-2-5-2-8-1z M17 12v12" fill="none" stroke="#D9B26F" stroke-width="2" stroke-linejoin="round"/></svg>'};
 document.getElementById("trust").innerHTML = [["dl","Sofort-Download","PDF direkt nach dem Kauf"],["shield","14 Tage Geld zurück","über Digistore24"],["pen","Drucken oder Tablet","A4, zum Ausfüllen"],["book","Psychologie mit Quellen","verständlich erklärt"]]
  .map(([i,a,b]) => `<div class="t">${ICON[i]}<div><b>${a}</b>${b}</div></div>`).join("");
 document.getElementById("pains").innerHTML = [["Das war wieder peinlich.","Nach jedem Gespräch spielst du alles noch einmal durch und findest deine Fehler."],["Klar, mach ich gern.","Du sagst Ja, obwohl du Nein meinst – und bist abends leer."],["Stell dich nicht so an.","Mit anderen bist du geduldig. Mit dir selbst nie."],["Ich muss erst alles schaffen.","Pausen fühlen sich an, als hättest du sie dir nicht verdient."]]
