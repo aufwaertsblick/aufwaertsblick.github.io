@@ -76,10 +76,12 @@ dialog[open]{animation:pop .35s cubic-bezier(.2,.8,.2,1)}@keyframes pop{from{opa
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 .lg .wm{display:block;height:40px;width:auto}.hero .wmbig{display:block;width:min(560px,86vw);height:auto;margin:6px 0 4px -8px;position:relative}
 @media(max-width:760px){.lg .wm{height:32px}}
+.nav{justify-content:flex-end}.nw{white-space:nowrap}h1,h2,h3,.tag{text-wrap:balance}p,li{text-wrap:pretty}
+.hero h1{color:#EAD3A6;font-size:clamp(26px,4.2vw,40px);font-weight:600;letter-spacing:.01em}
 </style></head><body>
 <a class="skip" href="#heute">Zum heutigen Türchen</a>
-<header><div class="w"><div class="nav"><a href="../" class="lg" aria-label="Aufwärtsblick – zum Shop"><img class="wm" src="../img/wordmark-640.png" width="180" height="43" alt="Aufwärtsblick"></a><a href="../#workbooks">Workbooks</a></div>
-<div class="hero"><img class="mk" src="../img/logo-520.png" alt="" aria-hidden="true"><div class="tag" style="color:var(--sand)">Kostenlos · 5.–24. Dezember · ohne Anmeldung</div><img class="wmbig" src="../img/wordmark-1280.png" width="560" height="134" alt="Aufwärtsblick"><h1>Der Adventskalender</h1>
+<header><div class="w"><div class="nav"><a href="../#workbooks">Workbooks</a></div>
+<div class="hero"><div class="tag" style="color:var(--sand)"><span class="nw">Kostenlos ·</span> <span class="nw">5.–24. Dezember ·</span> <span class="nw">ohne Anmeldung</span></div><a href="../" class="wmlink" aria-label="Aufwärtsblick – zum Shop"><img class="wmbig" src="../img/wordmark-1280.png" width="560" height="134" alt="Aufwärtsblick"></a><h1>Der Adventskalender</h1>
 <p>20 Türchen bis Heiligabend. Jeden Tag ein Satz, der dich stärkt, und ein Impuls, der nur 2 Minuten dauert. Jedes Türchen ist auch dein Handy-Hintergrund.</p>
 <div class="prog" id="prog"></div></div></div></header>
 <main class="w">
