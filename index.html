@@ -64,7 +64,7 @@ nav.main a.cta{color:var(--goldt);font-weight:500}
 .h-text h1{margin-bottom:.4em}
 .h-text .lead{margin-bottom:40px;max-width:28em}
 .h-img{position:relative;overflow:hidden;margin:0}
-.h-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:12% 30%}
+.h-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%}
 .h-img:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 0,rgba(250,248,245,.5) 4%,rgba(250,248,245,0) 12%);pointer-events:none}
 /* Vertrauen */
 .trust{border-bottom:1px solid var(--soft);padding:30px var(--pad)}
@@ -139,15 +139,18 @@ dialog.lb::backdrop{background:rgba(42,38,34,.72);backdrop-filter:blur(4px)}
 .cmpc li:before{content:"";position:absolute;left:2px;top:1.7em;width:5px;height:5px;border-radius:50%;background:var(--gold)}
 .cmpc li small{display:block;margin-top:6px;font-size:13.5px;color:var(--mut)}.cmpc li small a{color:var(--goldt);text-decoration:none;border-bottom:1px solid var(--line)}
 /* Zitat mit Bild */
-.quote{position:relative;margin:0;min-height:min(78vh,720px);display:grid;align-items:end;overflow:hidden;color:#fff}
-.quote img{position:absolute;inset:-8% 0;width:100%;height:116%;object-fit:cover;object-position:50% 40%;will-change:transform}
+.quote{position:relative;margin:0;min-height:min(56.25vw,760px);display:grid;align-items:end;overflow:hidden;color:#fff}
+.quote img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;transform-origin:50% 0;will-change:transform}
 .quote:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(42,38,34,0) 35%,rgba(42,38,34,.62) 100%)}
 .quote blockquote{position:relative;z-index:1;max-width:820px;margin:0 auto;padding:0 var(--pad) clamp(56px,8vw,96px);text-align:center;font:italic 400 clamp(28px,3.4vw,46px)/1.3 var(--serif)}
 .quote blockquote .s+.s{margin-top:.15em}.quote blockquote em{color:#E8CFA0}
 /* Empfehlungen */
-.recs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
-.rec{background:var(--bg);padding:clamp(32px,3vw,44px)}
-.rec:before{content:attr(data-n);display:block;font:italic 400 30px/1 var(--serif);color:var(--gold);margin-bottom:24px}
+.recs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.rec{background:var(--bg);display:flex;flex-direction:column;transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+.rec:hover{transform:translateY(-4px);box-shadow:0 26px 40px -28px rgba(42,38,34,.45)}
+.rec figure{margin:0;aspect-ratio:4/5;overflow:hidden}.rec figure img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}.rec:hover figure img{transform:scale(1.04)}
+.rec .rb{padding:26px 26px 30px;display:flex;flex-direction:column;flex:1}.rec .rb .soon{margin-top:auto;padding-top:14px}
+.rec .no{display:block;font:italic 400 24px/1 var(--serif);color:var(--gold);margin-bottom:14px}
 .rec p{color:var(--mut)}
 .rec .soon{display:inline-block;font:500 11px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--olive)}
 .affil{margin-top:40px;font-size:13.5px;color:var(--mut);text-align:center}
@@ -200,7 +203,7 @@ footer .wm{height:34px;width:auto;margin-bottom:18px}
  @keyframes zo{from{transform:scale(1.08)}to{transform:scale(1)}}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 @media(max-width:1080px){.wbgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 24px}}
-@media(max-width:980px){.tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.about,.pd{grid-template-columns:1fr}.buybox{position:static}.recs{grid-template-columns:1fr}
+@media(max-width:980px){.tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.about,.pd{grid-template-columns:1fr}.buybox{position:static}.recs{grid-template-columns:repeat(2,minmax(0,1fr))}
  .hero{grid-template-columns:1fr;min-height:0}.h-img{order:-1;aspect-ratio:4/3}.h-img:after{background:linear-gradient(0deg,var(--bg) 0,rgba(250,248,245,0) 28%)}.h-text{padding:24px var(--pad) 64px}
  .bleed{grid-template-columns:1fr;min-height:0}.bleed .ph{aspect-ratio:4/3;min-height:0}.bleed .tx,.bleed.r .tx,.bleed.l .tx{padding:56px var(--pad) 72px}.bleed.l .ph{order:-1}
  .lb-in{grid-template-columns:1fr}.lb-img{min-height:0}.lb-img img{max-height:56vh}}
@@ -208,7 +211,7 @@ footer .wm{height:34px;width:auto;margin-bottom:18px}
 @media(max-width:760px){body{font-size:16px}.pains,.cmp,.two,.fcols{grid-template-columns:1fr}.logo .wm{height:32px}
  .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;justify-content:space-between;align-items:center;gap:12px;padding:12px var(--pad);background:rgba(250,248,245,.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--soft)}.mbar .price{font-size:26px}#v-produkt{padding-bottom:110px}
  .quote{min-height:70vh}}
-@media(max-width:600px){.wbgrid{grid-template-columns:1fr;gap:56px}.wb-body .sub{min-height:0}.tgrid{gap:22px 12px}.h-text .row{flex-direction:column;align-items:stretch}.buybox{padding:28px 22px}.h-img{aspect-ratio:5/4}.h-img img{object-position:26% 30%}}
+@media(max-width:600px){.wbgrid{grid-template-columns:1fr;gap:56px}.wb-body .sub{min-height:0}.tgrid{gap:22px 12px}.h-text .row{flex-direction:column;align-items:stretch}.buybox{padding:28px 22px}.h-img{aspect-ratio:5/4}.h-img img{object-position:50% 55%}.recs{gap:12px}.rec .rb{padding:18px 16px 22px}.rec h3{font-size:19px}.quote img{object-position:30% 0}}
 </style>
 </head>
 <body>
@@ -223,21 +226,30 @@ footer .wm{height:34px;width:auto;margin-bottom:18px}
 <section class="view" id="v-start">
  <div class="hero">
   <div class="h-text">
-   <span class="eyebrow">Workbooks für innere Stärke</span>
+   <span class="eyebrow">Schön, dass du da bist</span>
    <h1>Trotz allem<br><em>aufwärts.</em></h1>
-   <p class="lead"><span class="s">Psychologisch fundierte Workbooks für mehr Selbstwert, klare Grenzen und innere Ruhe.</span><span class="s">Ohne leere Phrasen.</span></p>
-   <div class="row"><a class="btn" href="#workbooks">Workbooks ansehen</a><a class="btn alt" href="#gratis">Gratis starten</a></div>
+   <p class="lead"><span class="s">Du gibst für alle dein Bestes und für dich selbst bleibt kaum etwas übrig?</span><span class="s">Hier lernst du in kleinen Schritten, freundlicher mit dir zu sein und klare Grenzen zu setzen.</span><span class="s">Psychologisch fundiert, ohne leere Phrasen.</span></p>
+   <div class="row"><a class="btn" href="#gratis">Gratis starten</a><a class="btn alt" href="#workbooks">Workbooks ansehen</a></div>
   </div>
-  <figure class="h-img"><img src="img/foto-mann-morgenlicht.jpg" srcset="img/foto-mann-morgenlicht-800.jpg 800w, img/foto-mann-morgenlicht.jpg 1600w" sizes="(max-width:980px) 100vw, 55vw" width="1600" height="900" alt="Ein Mann blickt im Morgenlicht ruhig über eine weite Landschaft" fetchpriority="high"></figure>
+  <figure class="h-img"><img src="img/foto-weg-morgen.jpg" srcset="img/foto-weg-morgen-800.jpg 960w, img/foto-weg-morgen.jpg 1920w" sizes="(max-width:980px) 100vw, 55vw" width="1920" height="1080" alt="Ein Feldweg führt im Morgenlicht über einen Hügel ins weite Tal" fetchpriority="high"></figure>
  </div>
 
  <div class="trust"><div class="wrap tgrid" id="trust"></div></div>
 
  <div class="band sand"><div class="wrap">
-  <div class="head center"><span class="eyebrow">Kennst du das?</span><h2>Es ist keine Schwäche.<br><em>Es ist dein Startpunkt.</em></h2>
+  <div class="head center"><span class="eyebrow">Kennst du das?</span><h2>Es ist keine Schwäche.<br><em>Es ist dein Startpunkt!</em></h2>
    <p class="lead">Wenn du dich in einem dieser Sätze wiedererkennst, bist du nicht allein.</p></div>
   <div class="pains" id="pains"></div>
-  <p class="solve"><span class="s">Die gute Nachricht: Das lässt sich trainieren.</span><span class="s">Mit <a href="#produkt-leiser-kritiker">Leiser Kritiker</a> wird die strenge innere Stimme leiser.</span><span class="s">Mit <a href="#produkt-grenzen">Grenzen ohne Schuld</a> sagst du klar Nein, ohne schlechtes Gewissen.</span></p></div></div>
+  <p class="solve"><span class="s">Die gute Nachricht: Das lässt sich trainieren!</span><span class="s">Mit <a href="#produkt-leiser-kritiker">Leiser Kritiker</a> wird die strenge innere Stimme leiser.</span><span class="s">Mit <a href="#produkt-grenzen">Grenzen ohne Schuld</a> sagst du klar Nein, ohne schlechtes Gewissen.</span></p></div></div>
+
+ <div class="bleed r free" id="gratis">
+  <div class="tx"><img class="cov" src="img/starter-1.jpg" alt="Cover Starter-Set 7 Tage Selbstwert-Impulse" loading="lazy">
+   <span class="eyebrow">Dein erster Schritt</span><h2>Starte heute.<br><em>Kostenlos!</em></h2>
+   <p class="lead"><span class="s">7 Tage, 7 Impulse für mehr Stärke und einen freundlicheren Blick auf dich selbst.</span><span class="s">PDF, 12 Seiten, ohne Anmeldung.</span></p>
+   <p style="margin-top:28px"><a class="btn" href="https://drive.google.com/file/d/1IQe6NMoLpSJv1OmAecZo_5e7WScfUHD9/view">Starter-Set öffnen</a></p></div>
+  <figure class="ph"><img src="img/foto-frau-fenster.jpg" srcset="img/foto-frau-fenster-800.jpg 800w, img/foto-frau-fenster.jpg 1000w" sizes="(max-width:980px) 100vw, 50vw" width="1000" height="1250" alt="Eine Frau sitzt mit Tee und Notizbuch lächelnd am hellen Fenster" loading="lazy" style="object-position:50% 30%"></figure>
+ </div>
+
 
  <div class="band" id="workbooks"><div class="wrap">
   <div class="head center"><span class="eyebrow">Die Workbooks</span><h2>Ein Trainingsplan für<br><em>deine innere Stärke.</em></h2>
@@ -270,15 +282,16 @@ footer .wm{height:34px;width:auto;margin-bottom:18px}
   </div></div></div>
 
  <figure class="quote"><img src="img/foto-paar-feldweg.jpg" srcset="img/foto-paar-feldweg-800.jpg 800w, img/foto-paar-feldweg.jpg 1600w" sizes="100vw" width="1600" height="900" alt="Ein Mann und eine Frau gehen im warmen Abendlicht einen Feldweg entlang" loading="lazy" id="para">
-  <blockquote><span class="s">Egal, wo du gerade stehst.</span><span class="s">Der nächste Schritt <em>nach vorne</em> ist möglich.</span></blockquote></figure>
+  <blockquote><span class="s">Egal, wo du gerade stehst.</span><span class="s">Der nächste Schritt <em>nach vorne</em> ist möglich!</span></blockquote></figure>
 
  <div class="band sand" id="empfehlungen"><div class="wrap">
   <div class="head center"><span class="eyebrow">Empfehlungen</span><h2>Werkzeuge für<br><em>deinen Weg.</em></h2>
    <p class="lead">Dinge, die ich selbst nutze oder guten Gewissens weiterempfehle.</p></div>
   <div class="recs" id="recs">
-   <div class="rec" data-n="01" data-cat="buecher"><h3>Bücher</h3><p>Lesenswertes zu Selbstwert, Selbstmitgefühl und Grenzen.</p><span class="soon">In Vorbereitung</span></div>
-   <div class="rec" data-n="02" data-cat="journaling"><h3>Journaling</h3><p>Notizbücher und Stifte, mit denen Schreiben zum Ritual wird.</p><span class="soon">In Vorbereitung</span></div>
-   <div class="rec" data-n="03" data-cat="ruhe"><h3>Ruhe &amp; Alltag</h3><p>Kleine Helfer für mehr Ruhe und Abende, die dir gehören.</p><span class="soon">In Vorbereitung</span></div>
+   <div class="rec" data-cat="buecher"><figure><img src="img/foto-tool-buecher.jpg" width="640" height="800" alt="Ein Stapel Bücher im Morgenlicht auf einem Holztisch" loading="lazy"></figure><div class="rb"><span class="no">01</span><h3>Bücher</h3><p>Lesenswertes zu Selbstwert, Selbstmitgefühl und Grenzen.</p><span class="soon">In Vorbereitung</span></div></div>
+   <div class="rec" data-cat="journaling"><figure><img src="img/foto-tool-journal.jpg" width="640" height="800" alt="Ein offenes Notizbuch mit Füller neben einer Tasse Kaffee" loading="lazy"></figure><div class="rb"><span class="no">02</span><h3>Journaling</h3><p>Notizbücher und Stifte, mit denen Schreiben zum Ritual wird.</p><span class="soon">In Vorbereitung</span></div></div>
+   <div class="rec" data-cat="ruhe"><figure><img src="img/foto-tool-ruhe.jpg" width="640" height="800" alt="Eine Kerze und eine Tasse Tee auf der Fensterbank im Abendlicht" loading="lazy"></figure><div class="rb"><span class="no">03</span><h3>Ruhe &amp; Alltag</h3><p>Kleine Helfer für mehr Ruhe und Abende, die dir gehören.</p><span class="soon">In Vorbereitung</span></div></div>
+   <div class="rec" data-cat="ernaehrung"><figure><img src="img/foto-tool-ernaehrung.jpg" width="640" height="800" alt="Eine Schale Haferflocken mit Beeren und ein Glas Zitronenwasser" loading="lazy"></figure><div class="rb"><span class="no">04</span><h3>Gesundheit &amp; Ernährung</h3><p>Ausgewählte Produkte rund um Ernährung und Wohlbefinden im Alltag.</p><span class="soon">In Vorbereitung</span></div></div>
   </div>
   <p class="affil">* Mit Sternchen markierte Links sind Affiliate-Links. Kaufst du darüber, erhalte ich eine kleine Provision. Für dich ändert sich am Preis nichts.</p></div></div>
 
@@ -294,14 +307,6 @@ footer .wm{height:34px;width:auto;margin-bottom:18px}
    <div class="val"><b>Mit Verantwortung.</b><span>Jedes Heft enthält Hilfsnummern für schwere Momente. Selbstcoaching ersetzt keine Therapie.</span></div></div></div></div>
 
  <div class="band sand" id="fragen"><div class="wrap" style="max-width:860px"><div class="head center" style="margin-bottom:40px"><span class="eyebrow">FAQ</span><h2>Häufige <em>Fragen.</em></h2></div><div id="faq"></div></div></div>
-
- <div class="bleed r free" id="gratis">
-  <div class="tx"><img class="cov" src="img/starter-1.jpg" alt="Cover Starter-Set 7 Tage Selbstwert-Impulse" loading="lazy">
-   <span class="eyebrow">Gratis starten</span><h2>Starte heute.<br><em>Kostenlos.</em></h2>
-   <p class="lead"><span class="s">7 Tage, 7 Impulse für mehr Stärke und einen freundlicheren Blick auf dich selbst.</span><span class="s">PDF, 12 Seiten, ohne Anmeldung.</span></p>
-   <p style="margin-top:28px"><a class="btn" href="https://drive.google.com/file/d/1IQe6NMoLpSJv1OmAecZo_5e7WScfUHD9/view">Starter-Set öffnen</a></p></div>
-  <figure class="ph"><img src="img/foto-frau-fenster.jpg" srcset="img/foto-frau-fenster-800.jpg 800w, img/foto-frau-fenster.jpg 1000w" sizes="(max-width:980px) 100vw, 50vw" width="1000" height="1250" alt="Eine Frau sitzt mit Tee und Notizbuch lächelnd am hellen Fenster" loading="lazy" style="object-position:50% 30%"></figure>
- </div>
 
  <div class="band crisis"><div class="wrap"><b>Wenn es dir gerade sehr schlecht geht:</b> Bitte hol dir sofort Hilfe. TelefonSeelsorge 0800 111 0 111 oder 0800 111 0 222 (DE, kostenlos, rund um die Uhr), 142 (AT), 143 (CH), Notruf 112. Meine Workbooks sind Selbstcoaching-Material zur Selbstreflexion und ersetzen keine ärztliche oder psychotherapeutische Behandlung.</div></div>
 </section>
@@ -506,7 +511,7 @@ document.addEventListener("click", e => {
 });
 LB.addEventListener("keydown", e => { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { lbI += e.key === "ArrowRight" ? 1 : -1; lbShow(); } });
 const PARA = document.getElementById("para");
-if (PARA && !RM) addEventListener("scroll", () => { const r = PARA.parentElement.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) PARA.style.transform = `translateY(${(r.top + r.height / 2 - innerHeight / 2) * -0.08}px)`; }, { passive: true });
+if (PARA && !RM) addEventListener("scroll", () => { const r = PARA.parentElement.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) { const k = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight + r.height))); PARA.style.transform = `scale(${(1.07 - k * 0.07).toFixed(4)})`; } }, { passive: true });
 addEventListener("hashchange", route); route();
 }
 </script>
