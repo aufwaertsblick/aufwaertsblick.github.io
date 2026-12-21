@@ -11,38 +11,45 @@
 <link rel="preload" href="fonts/inter-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/playfair-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/playfair-display-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
-/* Design v7 „Hell & warm“ (21.12.2026): Alabaster #FAF8F5, Sand #F0EAE1, Text #2A2622/#635C54,
-   Kupfergold #B0894C (Linien, Buttons, große kursive Akzente; kleine Schrift in #8E6A33 wegen Kontrast), Oliv #4A5D4E (Badges).
-   Playfair Display für Überschriften, Inter für Text. Keine Icons, keine Gedankenstriche im Text. */
-:root{color-scheme:light;--bg:#FAF8F5;--sand:#F0EAE1;--ink:#2A2622;--txt:#2A2622;--mut:#635C54;--gold:#B0894C;--goldt:#8E6A33;--olive:#4A5D4E;--line:rgba(176,137,76,.35);--soft:rgba(42,38,34,.1);
- --serif:"Playfair Display",Georgia,"Times New Roman",serif;--sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;--ease:cubic-bezier(.22,.61,.36,1)}
+/* Design v8 „Hell & warm, Editorial“ (21.12.2026)
+   Farben: Alabaster #FAF8F5, Sand #F0EAE1, Text #2A2622 / #635C54, Kupfergold #B0894C (kleine Schrift #8E6A33), Oliv #4A5D4E.
+   Playfair Display (Überschriften, Lining-Ziffern) + Inter. Vollflächige Bilder ohne Rahmen, Produkte auf ruhiger „Bühne“,
+   keine Icons, keine Strich-Aufzählungen, jeder Satz sauber getrennt. */
+:root{color-scheme:light;--bg:#FAF8F5;--sand:#F0EAE1;--sand2:#E9E1D5;--ink:#2A2622;--mut:#635C54;--gold:#B0894C;--goldt:#8E6A33;--olive:#4A5D4E;--line:rgba(176,137,76,.35);--soft:rgba(42,38,34,.1);
+ --serif:"Playfair Display",Georgia,"Times New Roman",serif;--sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;--ease:cubic-bezier(.22,.61,.36,1);--pad:max(6vw,20px);--side:max(var(--pad),calc((100vw - 1160px)/2))}
 *{box-sizing:border-box;min-width:0}
-html{background:var(--bg)}
-body{margin:0;background:var(--bg);color:var(--txt);font:400 17px/1.75 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
-h1,h2,h3{font-family:var(--serif);font-weight:400;color:var(--ink);letter-spacing:-.005em;line-height:1.22;margin:0 0 .6em;text-wrap:balance}
-h1{font-size:clamp(42px,6.6vw,84px);line-height:1.1}h2{font-size:clamp(32px,4vw,48px)}h3{font-size:clamp(21px,2vw,24px);line-height:1.35}
+html{background:var(--bg);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.75 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased;hyphens:manual;font-variant-numeric:lining-nums}
+h1,h2,h3{font-family:var(--serif);font-weight:400;color:var(--ink);letter-spacing:-.01em;line-height:1.18;margin:0 0 .55em;text-wrap:balance;font-variant-numeric:lining-nums}
+h1{font-size:clamp(44px,6vw,86px);line-height:1.05}h2{font-size:clamp(32px,3.8vw,50px)}h3{font-size:clamp(20px,1.7vw,23px);line-height:1.3}
 h1 em,h2 em,h3 em{font-style:italic;color:var(--gold)}
-b,strong{font-weight:500;color:var(--ink)}
-p{margin:0 0 1.1em}a{color:inherit}img{display:block;max-width:100%}
+b,strong{font-weight:500}
+p{margin:0 0 1em;text-wrap:pretty}a{color:inherit}img{display:block;max-width:100%}
+.s{display:block}.s+.s{margin-top:.35em}
+p,li,dd,blockquote{text-wrap:pretty}h1,h2,h3,.t,.head p{text-wrap:balance}
 ::selection{background:rgba(176,137,76,.25)}
-.band{padding:clamp(72px,9vw,128px) max(6vw,20px)}.wrap{max-width:1160px;margin:0 auto}
+.band{padding:clamp(80px,10vw,144px) var(--pad)}.wrap{max-width:1160px;margin:0 auto}
 .sand{background:var(--sand)}
-.eyebrow{display:block;font:500 12px/1.4 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--goldt);margin-bottom:20px}
-.lead{font-size:clamp(17px,1.5vw,19px);color:var(--mut);max-width:38em}
+.center{text-align:center}.center .lead{margin-inline:auto}
+.eyebrow{display:block;font:500 12px/1.4 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--goldt);margin-bottom:22px}
+.lead{font-size:clamp(17px,1.45vw,19px);color:var(--mut);max-width:34em;text-wrap:balance}
+.head{max-width:760px;margin-bottom:clamp(48px,6vw,72px)}.head.center{margin-inline:auto}
 /* Buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:14px 30px;border-radius:2px;background:var(--gold);color:var(--ink);border:1px solid var(--gold);font:500 13px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;white-space:nowrap;cursor:pointer;transition:background .35s var(--ease),color .35s var(--ease),border-color .35s var(--ease)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:14px 30px;border-radius:2px;background:var(--gold);color:var(--ink);border:1px solid var(--gold);font:500 13px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;white-space:nowrap;cursor:pointer;transition:background .35s var(--ease),color .35s var(--ease),border-color .35s var(--ease),transform .35s var(--ease)}
 .btn:hover{background:#C39C5E;border-color:#C39C5E}
-.btn.alt{background:transparent;color:var(--ink);border-color:rgba(42,38,34,.3)}.btn.alt:hover{border-color:var(--gold);color:var(--goldt)}
+.btn.alt{background:transparent;color:var(--ink);border-color:rgba(42,38,34,.3)}.btn.alt:hover{border-color:var(--ink)}
 .btn.sm{min-height:44px;padding:12px 18px;font-size:12px}
 .btn.soon{background:transparent;color:var(--mut);border:1px dashed rgba(42,38,34,.25);cursor:default}
-.tl{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:var(--ink);text-decoration:none;font:500 15px var(--sans)}
-.tl:after{content:"";width:28px;height:1px;background:var(--gold);transition:width .4s var(--ease)}.tl:hover{color:var(--goldt)}.tl:hover:after{width:42px}
+.tl{display:inline-flex;align-items:center;gap:12px;min-height:44px;color:var(--ink);text-decoration:none;font:500 13px var(--sans);letter-spacing:.12em;text-transform:uppercase;background:none;border:0;padding:0;cursor:pointer}
+.tl:after{content:"";width:28px;height:1px;background:var(--gold);transition:width .4s var(--ease)}.tl:hover:after{width:44px}
 .btn:focus-visible,a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid var(--goldt);outline-offset:4px}
-.row{display:flex;gap:14px 20px;flex-wrap:wrap;align-items:center}
+.row{display:flex;gap:14px 18px;flex-wrap:wrap;align-items:center}
+.dots{list-style:none;padding:0;margin:0}.dots li{position:relative;padding-left:20px;margin:.45em 0}
+.dots li:before{content:"";position:absolute;left:2px;top:.72em;width:5px;height:5px;border-radius:50%;background:var(--gold)}
 /* Kopf */
-header.top{position:sticky;top:0;z-index:20;background:rgba(250,248,245,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .4s}
+header.top{position:sticky;top:0;z-index:20;background:rgba(250,248,245,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .4s}
 header.top.mini{border-bottom-color:var(--soft)}
-.hbar{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:1160px;margin:0 auto;padding:16px max(6vw,20px);transition:padding .4s var(--ease)}
+.hbar{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:1160px;margin:0 auto;padding:16px var(--pad);transition:padding .4s var(--ease)}
 header.top.mini .hbar{padding-block:10px}
 .logo{display:flex;align-items:center;text-decoration:none}.logo .wm{display:block;height:40px;width:auto}
 nav.main{display:flex;align-items:center;gap:36px;font:400 15px var(--sans)}
@@ -51,159 +58,204 @@ nav.main a:after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px
 nav.main a:hover:after{transform:scaleX(1)}
 nav.main a.cta{color:var(--goldt);font-weight:500}
 .menu{display:none;background:none;border:1px solid rgba(42,38,34,.3);color:var(--ink);border-radius:2px;min-height:44px;padding:0 16px;font:500 13px var(--sans);letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
-/* Hero */
-.hero{text-align:center;padding-top:clamp(72px,10vw,140px);padding-bottom:clamp(48px,6vw,80px)}
-.hero .wrap{max-width:900px}
-.hero h1{margin-bottom:.45em}
-.hero .lead{margin:0 auto 40px;max-width:33em;font-size:clamp(17px,1.6vw,20px);line-height:1.7}
-.hero .row{justify-content:center}
-.ph{position:relative;overflow:hidden;background:var(--sand);margin:0}
-.ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.6s var(--ease)}
-.ph:hover img{transform:scale(1.035)}
-.ph figcaption{position:absolute;left:16px;bottom:12px;font:400 11px var(--sans);letter-spacing:.04em;color:rgba(255,255,255,.85);text-shadow:0 1px 3px rgba(0,0,0,.4)}
-.herofoto{max-width:1320px;margin:0 auto;padding:0 max(3vw,12px)}.herofoto .ph{aspect-ratio:21/9}
+/* Hero: Text links, Foto bis an den Rand, weicher Übergang */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);min-height:min(calc(100svh - 72px),860px)}
+.h-text{display:flex;flex-direction:column;justify-content:center;padding:72px clamp(32px,5vw,80px) 72px var(--side)}
+.h-text h1{margin-bottom:.4em}
+.h-text .lead{margin-bottom:40px;max-width:28em}
+.h-img{position:relative;overflow:hidden;margin:0}
+.h-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:12% 30%}
+.h-img:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 0,rgba(250,248,245,.5) 4%,rgba(250,248,245,0) 12%);pointer-events:none}
 /* Vertrauen */
-.trust{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:28px max(6vw,20px);margin-top:clamp(48px,6vw,80px)}
+.trust{border-bottom:1px solid var(--soft);padding:30px var(--pad)}
 .tgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;text-align:center}
 .t{font-size:14px;line-height:1.5;color:var(--mut)}.t b{display:block;font:400 18px/1.35 var(--serif);color:var(--ink);margin-bottom:2px}
-/* Kennst du das: 2x2 */
-.pains{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:56px}
-.pain{background:#FAF8F5;padding:36px 36px 30px;border-top:2px solid var(--gold)}
-.sand .pain{background:#FAF8F5}
-.pain q{display:block;font:italic 400 clamp(22px,2.2vw,27px)/1.35 var(--serif);color:var(--ink);margin-bottom:12px;quotes:"„" "“"}
-.pain span{font-size:16px;color:var(--mut)}
-.solve{margin-top:48px;font-size:18px;max-width:44em}.solve a{color:var(--goldt);text-decoration:none;border-bottom:1px solid var(--line)}.solve a:hover{border-color:var(--goldt)}
-/* Produkte */
-.pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:64px 56px;margin-top:64px}
-.card{display:grid;grid-template-columns:170px minmax(0,1fr);gap:32px;padding-top:36px;border-top:1px solid var(--line)}
-.card .im{display:block;align-self:start;overflow:hidden;box-shadow:0 18px 30px -22px rgba(42,38,34,.55)}.card img{width:100%;transition:transform 1.4s var(--ease)}.card:hover img{transform:scale(1.045)}
-.card h3{margin-bottom:.3em}
-.card ul,.plain{list-style:none;padding:0;margin:14px 0 22px;font-size:15.5px;display:grid;gap:8px}
-.card li,.plain li,.box li,.buybox li,.cmpc li{position:relative;padding-left:22px}
-.card li:before,.plain li:before,.box li:before,.buybox li:before,.cmpc li:before{content:"";position:absolute;left:0;top:.85em;width:10px;height:1px;background:var(--gold)}
-.price{font:400 34px/1 var(--serif);color:var(--ink);white-space:nowrap}.price .was{display:block;margin-top:8px;font:400 13px/1.4 var(--sans);color:var(--mut);white-space:normal}
-.badge{display:inline-block;font:500 11px/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#fff;background:var(--olive);padding:5px 10px;border-radius:2px;margin-bottom:14px}
-.meta{font-size:14px;color:var(--mut)}
-/* Ablauf mit Bild */
-.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,7vw,104px);align-items:center}
-.split .ph{aspect-ratio:4/5}
-.steps{display:grid;gap:0;margin-top:40px;counter-reset:s}
-.step{counter-increment:s;display:grid;grid-template-columns:64px minmax(0,1fr);padding:26px 0;border-top:1px solid var(--line)}.step:last-child{border-bottom:1px solid var(--line)}
-.step:before{content:"0" counter(s);font:italic 400 34px/1.1 var(--serif);color:var(--gold)}
-.step h3{margin-bottom:.25em}.step p{margin:0;color:var(--mut)}
-/* Vergleich: zwei Karten */
-.cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:56px}
-.cmpc{background:var(--sand);padding:clamp(32px,4vw,52px)}
-.cmpc.to{background:#fff;border-top:2px solid var(--gold)}.cmpc.from{border-top:2px solid rgba(42,38,34,.18)}
-.cmpc ul{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:0}
-.cmpc li{padding:16px 0 16px 22px;border-top:1px solid var(--soft)}
-.cmpc li:before{top:1.95em}
-.cmpc li small{display:block;margin-top:4px;font-size:13.5px;color:var(--mut)}.cmpc li small a{color:var(--goldt);text-decoration:none;border-bottom:1px solid var(--line)}
-/* Bildband */
-.quote{position:relative;margin:0}.quote .ph{aspect-ratio:21/9}
-.quote blockquote{max-width:760px;margin:56px auto 0;padding:0 max(6vw,20px);text-align:center;font:italic 400 clamp(26px,3.2vw,40px)/1.35 var(--serif);color:var(--ink)}
-.quote blockquote em{color:var(--gold)}
+/* Kennst du das */
+.pains{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.pain{background:var(--bg);padding:clamp(32px,3.4vw,48px);border-top:2px solid var(--gold)}
+.pain q{display:block;font:italic 400 clamp(23px,2.2vw,28px)/1.3 var(--serif);color:var(--ink);margin-bottom:14px;quotes:"„" "“"}
+.pain span{display:block;font-size:16px;color:var(--mut);text-wrap:pretty}
+.solve{margin:clamp(48px,6vw,72px) auto 0;max-width:760px;text-align:center}
+.solve .s:first-child{font:italic 400 clamp(24px,2.4vw,30px)/1.3 var(--serif);color:var(--ink);margin-bottom:.6em}
+.solve .s{color:var(--mut)}.solve a{color:var(--goldt);text-decoration:none;border-bottom:1px solid var(--line)}.solve a:hover{border-color:var(--goldt)}
+/* Workbooks */
+.wbgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,2.4vw,32px)}
+.wb{display:flex;flex-direction:column}
+.stage{position:relative;display:grid;place-items:center;aspect-ratio:4/5;background:var(--sand);overflow:hidden;cursor:zoom-in;border:0;padding:0;width:100%}
+.stage:before{content:"";position:absolute;inset:0;background:radial-gradient(70% 55% at 50% 42%,rgba(255,255,255,.65),rgba(255,255,255,0) 70%);pointer-events:none}
+.cover{position:relative;width:58%;box-shadow:0 34px 40px -24px rgba(42,38,34,.55),0 6px 14px -6px rgba(42,38,34,.25);transition:transform .9s var(--ease),box-shadow .9s var(--ease)}
+.cover:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.18) 0,rgba(255,255,255,.12) 2.5%,rgba(255,255,255,0) 6%);pointer-events:none}
+.cover img{width:100%}
+.stage:hover .cover{transform:translateY(-10px) rotate(-1.2deg);box-shadow:0 46px 50px -26px rgba(42,38,34,.6),0 8px 18px -8px rgba(42,38,34,.25)}
+.stage .fan{position:relative;width:78%;aspect-ratio:1/1}
+.stage .fan .cover{position:absolute;width:56%;top:14%}
+.stage .fan .cover:nth-child(1){left:0;transform:rotate(-7deg)}.stage .fan .cover:nth-child(3){right:0;transform:rotate(7deg)}.stage .fan .cover:nth-child(2){left:22%;top:8%;z-index:2}
+.stage:hover .fan .cover:nth-child(1){transform:rotate(-10deg) translateX(-6px)}.stage:hover .fan .cover:nth-child(3){transform:rotate(10deg) translateX(6px)}.stage:hover .fan .cover:nth-child(2){transform:translateY(-8px)}
+.stage .peek{position:absolute;left:50%;bottom:18px;transform:translate(-50%,8px);opacity:0;background:rgba(250,248,245,.94);color:var(--ink);font:500 11px var(--sans);letter-spacing:.16em;text-transform:uppercase;padding:9px 14px;white-space:nowrap;transition:opacity .4s,transform .4s var(--ease)}
+.stage:hover .peek,.stage:focus-visible .peek{opacity:1;transform:translate(-50%,0)}
+.badge{display:inline-block;font:500 11px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#fff;background:var(--olive);padding:5px 10px;border-radius:2px}
+.stage .badge{position:absolute;left:14px;top:14px;z-index:3}
+.wb-body{display:flex;flex-direction:column;flex:1;padding-top:22px}
+.wb-body h3{margin-bottom:.25em}.wb-body h3 a{text-decoration:none}
+.wb-body .sub{font-size:15px;color:var(--mut);margin:0 0 18px;min-height:3.4em}
+.wb-foot{margin-top:auto;display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-top:16px;border-top:1px solid var(--soft)}
+.price{font:400 30px/1 var(--serif);color:var(--ink);white-space:nowrap;font-variant-numeric:lining-nums tabular-nums}
+.price .was{display:block;margin-top:8px;font:400 13px/1.4 var(--sans);color:var(--mut);white-space:normal}
+.wb-foot .meta{text-align:right}
+.wb-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}.wb-btns .btn{width:100%;padding-inline:10px}
+.meta{font-size:13.5px;color:var(--mut)}
+.wbnote{margin-top:48px;text-align:center}
+/* Vorschau-Fenster */
+dialog.lb{border:0;padding:0;background:transparent;max-width:min(1100px,94vw);width:100%;color:var(--ink)}
+dialog.lb::backdrop{background:rgba(42,38,34,.72);backdrop-filter:blur(4px)}
+.lb-in{background:var(--bg);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr)}
+.lb-img{background:var(--sand);display:grid;place-items:center;padding:clamp(20px,3vw,40px);min-height:min(78vh,720px)}
+.lb-img img{max-height:min(70vh,660px);width:auto;box-shadow:0 30px 40px -24px rgba(42,38,34,.5)}
+.lb-side{padding:clamp(28px,3vw,44px);display:flex;flex-direction:column}
+.lb-side .cap{color:var(--mut);font-size:15px}
+.lb-nav{display:flex;gap:10px;margin:22px 0}
+.lb-nav button,.lb-x{min-width:44px;min-height:44px;border:1px solid rgba(42,38,34,.25);background:none;color:var(--ink);font-size:18px;cursor:pointer;border-radius:2px}
+.lb-x{position:absolute;right:12px;top:12px;background:var(--bg);z-index:2}
+.lb-count{font-size:13px;color:var(--mut);letter-spacing:.08em}
+.lb-side .row{margin-top:auto}
+/* Vollflächige Splits */
+.bleed{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:640px}
+.bleed .ph{position:relative;margin:0;overflow:hidden;min-height:420px}
+.bleed .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 2s var(--ease)}
+.bleed .ph:hover img{transform:scale(1.03)}
+.bleed .tx{display:flex;flex-direction:column;justify-content:center;padding:clamp(64px,8vw,120px) clamp(32px,6vw,96px)}
+.bleed.r .tx{padding-left:var(--side)}.bleed.l .tx{padding-right:var(--side)}
+.steps{counter-reset:s;margin-top:12px}
+.step{counter-increment:s;display:grid;grid-template-columns:58px minmax(0,1fr);padding:24px 0;border-top:1px solid var(--line)}.step:last-child{border-bottom:1px solid var(--line)}
+.step:before{content:"0" counter(s);font:italic 400 30px/1.1 var(--serif);color:var(--gold)}
+.step h3{margin-bottom:.2em}.step p{margin:0;color:var(--mut)}
+/* Vergleich */
+.cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.cmpc{background:var(--sand);padding:clamp(32px,4vw,56px)}
+.cmpc.to{background:#fff;box-shadow:0 30px 60px -40px rgba(42,38,34,.35)}
+.cmpc h3{padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.cmpc ul{list-style:none;padding:0;margin:0}
+.cmpc li{padding:18px 0 18px 20px;border-bottom:1px solid var(--soft);position:relative}.cmpc li:last-child{border-bottom:0}
+.cmpc li:before{content:"";position:absolute;left:2px;top:1.7em;width:5px;height:5px;border-radius:50%;background:var(--gold)}
+.cmpc li small{display:block;margin-top:6px;font-size:13.5px;color:var(--mut)}.cmpc li small a{color:var(--goldt);text-decoration:none;border-bottom:1px solid var(--line)}
+/* Zitat mit Bild */
+.quote{position:relative;margin:0;min-height:min(78vh,720px);display:grid;align-items:end;overflow:hidden;color:#fff}
+.quote img{position:absolute;inset:-8% 0;width:100%;height:116%;object-fit:cover;object-position:50% 40%;will-change:transform}
+.quote:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(42,38,34,0) 35%,rgba(42,38,34,.62) 100%)}
+.quote blockquote{position:relative;z-index:1;max-width:820px;margin:0 auto;padding:0 var(--pad) clamp(56px,8vw,96px);text-align:center;font:italic 400 clamp(28px,3.4vw,46px)/1.3 var(--serif)}
+.quote blockquote .s+.s{margin-top:.15em}.quote blockquote em{color:#E8CFA0}
 /* Empfehlungen */
-.recs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:56px}
-.rec{background:#FAF8F5;padding:36px 32px 30px}
-.rec:before{content:attr(data-n);display:block;font:italic 400 30px/1 var(--serif);color:var(--gold);margin-bottom:22px}
+.recs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.rec{background:var(--bg);padding:clamp(32px,3vw,44px)}
+.rec:before{content:attr(data-n);display:block;font:italic 400 30px/1 var(--serif);color:var(--gold);margin-bottom:24px}
 .rec p{color:var(--mut)}
-.rec .soon{display:inline-block;margin-top:4px;font:500 11px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--olive)}
-.affil{margin-top:40px;font-size:13.5px;color:var(--mut);max-width:52em}
+.rec .soon{display:inline-block;font:500 11px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--olive)}
+.affil{margin-top:40px;font-size:13.5px;color:var(--mut);text-align:center}
 /* Über mich */
-.about{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(40px,7vw,104px);align-items:start}
-.val{padding:24px 0;border-top:1px solid var(--line)}.val:last-child{border-bottom:1px solid var(--line)}
-.val b{display:block;font:400 20px/1.35 var(--serif);margin-bottom:6px}.val span{color:var(--mut)}
-.sig{font:italic 400 24px var(--serif);color:var(--goldt);margin-top:8px}
+.about{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(48px,7vw,112px);align-items:start}
+.about p{color:var(--ink)}
+.val{padding:26px 0;border-top:1px solid var(--line)}.val:last-child{border-bottom:1px solid var(--line)}
+.val b{display:block;font:400 21px/1.35 var(--serif);margin-bottom:6px}.val span{color:var(--mut)}
+.sig{font:italic 400 26px var(--serif);color:var(--goldt);margin:12px 0 18px}
 /* FAQ */
 details{border-top:1px solid var(--soft)}details:last-child{border-bottom:1px solid var(--soft)}
-summary{cursor:pointer;list-style:none;padding:22px 48px 22px 0;font:400 19px/1.45 var(--serif);color:var(--ink);position:relative;min-height:44px;transition:color .3s}summary::-webkit-details-marker{display:none}
+summary{cursor:pointer;list-style:none;padding:24px 48px 24px 0;font:400 20px/1.45 var(--serif);color:var(--ink);position:relative;min-height:44px;transition:color .3s}summary::-webkit-details-marker{display:none}
 summary:hover{color:var(--goldt)}
 summary:after,summary:before{content:"";position:absolute;right:6px;top:50%;width:13px;height:1px;background:var(--gold);transition:transform .4s var(--ease)}
 summary:before{transform:rotate(90deg)}details[open] summary:before{transform:rotate(0)}
-details>div{padding:0 0 24px;color:var(--mut);max-width:44em}
+details>div{padding:0 0 26px;color:var(--mut);max-width:44em}
 /* Gratis */
-.free .split .ph{aspect-ratio:4/5}
-.free .cov{width:120px;margin:0 0 28px;box-shadow:0 18px 30px -22px rgba(42,38,34,.55)}
+.free .cov{width:110px;margin:0 0 30px;box-shadow:0 24px 30px -18px rgba(42,38,34,.5)}
 .crisis{font-size:14px;color:var(--mut);border-top:1px solid var(--soft);padding-block:36px}
 /* Produktseite */
 .crumb{font-size:13px;color:var(--mut);margin-bottom:28px}.crumb a{text-decoration:none}.crumb a:hover{color:var(--goldt)}
 .pd{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(40px,6vw,96px);align-items:start}
 .pd h2{font-size:clamp(28px,3vw,36px)}
-.gal{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
-.gal figure{flex:0 0 78%;max-width:400px;margin:0;scroll-snap-align:start}.gal .im{overflow:hidden;box-shadow:0 14px 26px -18px rgba(42,38,34,.5)}.gal img{transition:transform 1.4s var(--ease)}.gal figure:hover img{transform:scale(1.035)}
-.gal figcaption{font-size:13px;color:var(--mut);margin-top:10px}
-.galnav{display:flex;gap:10px;margin-top:8px}.galnav button{min-width:44px;min-height:44px;border-radius:2px;border:1px solid rgba(42,38,34,.25);background:none;color:var(--ink);font-size:18px;cursor:pointer}.galnav button:hover{border-color:var(--gold);color:var(--goldt)}
-.buybox{position:sticky;top:110px;background:#fff;padding:36px;border-top:2px solid var(--gold)}
-.buybox ul{list-style:none;padding:0;margin:22px 0 0;font-size:14.5px;display:grid;gap:8px}
+.gal{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 0 14px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.gal figure{flex:0 0 72%;max-width:380px;margin:0;scroll-snap-align:start}.gal .im{overflow:hidden;box-shadow:0 18px 30px -20px rgba(42,38,34,.5)}.gal img{transition:transform 1.4s var(--ease)}.gal figure:hover img{transform:scale(1.035)}
+.gal figcaption{font-size:13px;color:var(--mut);margin-top:12px}
+.galnav{display:flex;gap:10px;margin-top:8px}.galnav button{min-width:44px;min-height:44px;border-radius:2px;border:1px solid rgba(42,38,34,.25);background:none;color:var(--ink);font-size:18px;cursor:pointer}.galnav button:hover{border-color:var(--ink)}
+.buybox{position:sticky;top:110px;background:#fff;padding:36px;box-shadow:0 30px 60px -40px rgba(42,38,34,.35)}
+.buybox ul{font-size:14.5px;margin-top:22px}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px}
-.box{padding-top:24px;border-top:1px solid var(--line)}.box ul{list-style:none;padding:0;margin:.3em 0 0}.box li{margin:.4em 0}
+.box{padding-top:24px;border-top:1px solid var(--line)}
 .toc{counter-reset:t;list-style:none;padding:0;margin:0}.toc li{counter-increment:t;display:flex;gap:18px;padding:14px 0;border-bottom:1px solid var(--soft)}.toc li:before{content:counter(t,decimal-leading-zero);font:italic 400 17px var(--serif);color:var(--goldt);min-width:28px}
 .view{display:none}.view.on{display:block}
 .doc{max-width:760px;margin:0 auto}.doc h3{margin-top:1.6em}.doc h2{margin-bottom:.8em}
 .dl{display:flex;flex-direction:column;align-items:flex-start;gap:14px;margin:28px 0}
 .note{padding:16px 0 16px 22px;border-left:2px solid var(--gold);font-size:15px;margin:18px 0}
-.soonnote{font-size:14.5px;padding:16px 0 16px 22px;border-left:2px solid var(--gold);margin-top:22px}.soonnote a{color:var(--goldt)}
+.soonnote{font-size:14.5px;padding:16px 0 16px 22px;border-left:2px solid var(--gold);margin:28px auto 0;max-width:760px}.soonnote a{color:var(--goldt)}
 footer{background:var(--sand);font-size:14px;color:var(--mut)}footer a{color:var(--ink);text-decoration:none}footer a:hover{color:var(--goldt)}
 .fcols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}.fcols h4{font:500 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--goldt);margin:6px 0 16px}.fcols ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
 footer .wm{height:34px;width:auto;margin-bottom:18px}
 .copy{border-top:1px solid var(--soft);margin-top:44px;padding-top:22px;font-size:12.5px}
 .mbar{display:none}
-[id]{scroll-margin-top:100px}
-.nw{white-space:nowrap}p,li{text-wrap:pretty}
+[id]{scroll-margin-top:90px}
+.nw{white-space:nowrap}
 @media (prefers-reduced-motion:no-preference){
- .rv{opacity:0;transform:translateY(24px);transition:opacity .8s ease-out,transform .8s ease-out}.rv.in{opacity:1;transform:none}
- .hero .fi{opacity:0;animation:fu .8s ease-out forwards}.hero .fi:nth-child(2){animation-delay:.15s}.hero .fi:nth-child(3){animation-delay:.3s}.hero .fi:nth-child(4){animation-delay:.45s}
- .herofoto{animation:fu 1s ease-out .5s both}
- @keyframes fu{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-@media(max-width:980px){.tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.pgrid,.about,.pd,.split{grid-template-columns:1fr}.buybox{position:static}.recs{grid-template-columns:1fr}.split .ph,.free .split .ph{aspect-ratio:4/3}}
-@media(max-width:820px){nav.main{display:none;position:absolute;left:0;right:0;top:100%;background:rgba(250,248,245,.98);border-bottom:1px solid var(--soft);flex-direction:column;align-items:stretch;gap:0;padding:6px max(6vw,20px) 18px}nav.main.open{display:flex}nav.main a{padding:16px 0;border-bottom:1px solid var(--soft)}nav.main a:after{display:none}.menu{display:block}}
-@media(max-width:760px){body{font-size:16px}.pains,.cmp,.two,.fcols{grid-template-columns:1fr}.pain{padding:28px 24px}.card{grid-template-columns:104px minmax(0,1fr);gap:20px}.card .row .row{flex-wrap:nowrap}.card .btn.sm{padding:12px 14px}.logo .wm{height:32px}.pgrid{gap:56px}
- .herofoto .ph,.quote .ph{aspect-ratio:4/3}.herofoto{padding:0}
- .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;justify-content:space-between;align-items:center;gap:12px;padding:12px max(6vw,20px);background:rgba(250,248,245,.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--soft)}.mbar .price{font-size:26px}#v-produkt{padding-bottom:110px}}
-@media(max-width:600px){.tgrid{grid-template-columns:1fr 1fr;gap:20px 12px}.hero .row{flex-direction:column}.hero .btn{width:100%;max-width:340px}.buybox{padding:28px 22px}}
+ .rv{opacity:0;transform:translateY(28px);transition:opacity .8s ease-out,transform .8s ease-out}.rv.in{opacity:1;transform:none}
+ .h-text>*{opacity:0;animation:fu .8s ease-out forwards}.h-text>:nth-child(2){animation-delay:.12s}.h-text>:nth-child(3){animation-delay:.24s}.h-text>:nth-child(4){animation-delay:.36s}
+ .h-img img{animation:zo 2.6s var(--ease) both}
+ @keyframes fu{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+ @keyframes zo{from{transform:scale(1.08)}to{transform:scale(1)}}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+@media(max-width:1080px){.wbgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 24px}}
+@media(max-width:980px){.tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.about,.pd{grid-template-columns:1fr}.buybox{position:static}.recs{grid-template-columns:1fr}
+ .hero{grid-template-columns:1fr;min-height:0}.h-img{order:-1;aspect-ratio:4/3}.h-img:after{background:linear-gradient(0deg,var(--bg) 0,rgba(250,248,245,0) 28%)}.h-text{padding:24px var(--pad) 64px}
+ .bleed{grid-template-columns:1fr;min-height:0}.bleed .ph{aspect-ratio:4/3;min-height:0}.bleed .tx,.bleed.r .tx,.bleed.l .tx{padding:56px var(--pad) 72px}.bleed.l .ph{order:-1}
+ .lb-in{grid-template-columns:1fr}.lb-img{min-height:0}.lb-img img{max-height:56vh}}
+@media(max-width:820px){nav.main{display:none;position:absolute;left:0;right:0;top:100%;background:rgba(250,248,245,.98);border-bottom:1px solid var(--soft);flex-direction:column;align-items:stretch;gap:0;padding:6px var(--pad) 18px}nav.main.open{display:flex}nav.main a{padding:16px 0;border-bottom:1px solid var(--soft)}nav.main a:after{display:none}.menu{display:block}}
+@media(max-width:760px){body{font-size:16px}.pains,.cmp,.two,.fcols{grid-template-columns:1fr}.logo .wm{height:32px}
+ .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;justify-content:space-between;align-items:center;gap:12px;padding:12px var(--pad);background:rgba(250,248,245,.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--soft)}.mbar .price{font-size:26px}#v-produkt{padding-bottom:110px}
+ .quote{min-height:70vh}}
+@media(max-width:600px){.wbgrid{grid-template-columns:1fr;gap:56px}.wb-body .sub{min-height:0}.tgrid{gap:22px 12px}.h-text .row{flex-direction:column;align-items:stretch}.buybox{padding:28px 22px}.h-img{aspect-ratio:5/4}.h-img img{object-position:26% 30%}}
 </style>
 </head>
 <body>
 <header class="top"><div class="hbar">
  <a class="logo" href="#start" aria-label="Aufwärtsblick, zur Startseite"><img class="wm" src="img/wordmark-640.png" width="200" height="48" alt="Aufwärtsblick"></a>
  <button class="menu" id="menuBtn" aria-expanded="false" aria-controls="nav">Menü</button>
- <nav class="main" id="nav"><a href="#workbooks">Workbooks</a><a href="#empfehlungen">Empfehlungen</a><a href="#ueber">Über uns</a><a class="cta" href="#gratis">Gratis starten</a></nav>
+ <nav class="main" id="nav"><a href="#workbooks">Workbooks</a><a href="#empfehlungen">Empfehlungen</a><a href="#ueber">Über mich</a><a class="cta" href="#gratis">Gratis starten</a></nav>
 </div></header>
 
 <main>
 <!-- ============ START ============ -->
 <section class="view" id="v-start">
- <div class="hero"><div class="wrap">
-  <span class="eyebrow fi">Workbooks für innere Stärke</span>
-  <h1 class="fi">Trotz allem <em>aufwärts.</em></h1>
-  <p class="lead fi">Psychologisch fundierte Workbooks für mehr Selbstwert, klare Grenzen und innere Ruhe. Ohne leere Phrasen.</p>
-  <div class="row fi"><a class="btn" href="#workbooks">Workbooks ansehen</a><a class="btn alt" href="#gratis">Gratis starten</a></div>
- </div></div>
- <div class="herofoto"><figure class="ph"><img src="img/foto-mann-morgenlicht.jpg" srcset="img/foto-mann-morgenlicht-800.jpg 800w, img/foto-mann-morgenlicht.jpg 1600w" sizes="100vw" width="1600" height="900" alt="Ein Mann blickt im Morgenlicht ruhig über eine weite Landschaft" fetchpriority="high"></figure></div>
+ <div class="hero">
+  <div class="h-text">
+   <span class="eyebrow">Workbooks für innere Stärke</span>
+   <h1>Trotz allem<br><em>aufwärts.</em></h1>
+   <p class="lead"><span class="s">Psychologisch fundierte Workbooks für mehr Selbstwert, klare Grenzen und innere Ruhe.</span><span class="s">Ohne leere Phrasen.</span></p>
+   <div class="row"><a class="btn" href="#workbooks">Workbooks ansehen</a><a class="btn alt" href="#gratis">Gratis starten</a></div>
+  </div>
+  <figure class="h-img"><img src="img/foto-mann-morgenlicht.jpg" srcset="img/foto-mann-morgenlicht-800.jpg 800w, img/foto-mann-morgenlicht.jpg 1600w" sizes="(max-width:980px) 100vw, 55vw" width="1600" height="900" alt="Ein Mann blickt im Morgenlicht ruhig über eine weite Landschaft" fetchpriority="high"></figure>
+ </div>
 
  <div class="trust"><div class="wrap tgrid" id="trust"></div></div>
 
- <div class="band sand"><div class="wrap"><span class="eyebrow">Kennst du das?</span><h2>Es ist keine Schwäche. <em>Es ist dein Startpunkt.</em></h2>
-  <p class="lead">Wenn du dich in einem dieser Sätze wiedererkennst, bist du nicht allein. Genau hier fängt der Weg nach vorne an.</p>
+ <div class="band sand"><div class="wrap">
+  <div class="head center"><span class="eyebrow">Kennst du das?</span><h2>Es ist keine Schwäche.<br><em>Es ist dein Startpunkt.</em></h2>
+   <p class="lead">Wenn du dich in einem dieser Sätze wiedererkennst, bist du nicht allein.</p></div>
   <div class="pains" id="pains"></div>
-  <p class="solve"><b>Die gute Nachricht:</b> Das lässt sich trainieren. Mit <a href="#produkt-leiser-kritiker">Leiser Kritiker</a> wird die strenge innere Stimme leiser. Mit <a href="#produkt-grenzen">Grenzen ohne Schuld</a> lernst du, klar Nein zu sagen, ohne dich danach schlecht zu fühlen.</p></div></div>
+  <p class="solve"><span class="s">Die gute Nachricht: Das lässt sich trainieren.</span><span class="s">Mit <a href="#produkt-leiser-kritiker">Leiser Kritiker</a> wird die strenge innere Stimme leiser.</span><span class="s">Mit <a href="#produkt-grenzen">Grenzen ohne Schuld</a> sagst du klar Nein, ohne schlechtes Gewissen.</span></p></div></div>
 
- <div class="band" id="workbooks"><div class="wrap"><span class="eyebrow">Die Workbooks</span><h2>Ein Trainingsplan für <em>deine</em> innere Stärke.</h2>
-  <p class="lead">Kleine Etappen, klare Übungen, sichtbare Fortschritte. Blättere rein, bevor du dich entscheidest.</p>
-  <div class="pgrid" id="grid"></div>
-  <div class="soonnote" id="soonGrid" hidden><b>Gleich geht's los:</b> Der Kauf wird gerade bei unserem Zahlungsanbieter Digistore24 freigeschaltet. Du kannst schon in alle Hefte hineinblättern. Bis dahin kannst du dir das <a href="#gratis">Starter-Set gratis</a> holen oder den <a href="kalender/">Adventskalender</a> öffnen.</div>
-  <p class="meta" style="margin-top:56px">Verkauf und Zahlung über die Digistore24 GmbH als Wiederverkäufer. Alle Preise inkl. gesetzlicher Umsatzsteuer.</p></div></div>
+ <div class="band" id="workbooks"><div class="wrap">
+  <div class="head center"><span class="eyebrow">Die Workbooks</span><h2>Ein Trainingsplan für<br><em>deine innere Stärke.</em></h2>
+   <p class="lead">Klick auf ein Heft und blättere hinein, bevor du dich entscheidest.</p></div>
+  <div class="wbgrid" id="grid"></div>
+  <div class="soonnote" id="soonGrid" hidden><b>Gleich geht's los:</b> Der Kauf wird gerade bei unserem Zahlungsanbieter Digistore24 freigeschaltet. Bis dahin kannst du dir das <a href="#gratis">Starter-Set gratis</a> holen.</div>
+  <p class="meta wbnote">Verkauf und Zahlung über die Digistore24 GmbH als Wiederverkäufer. Alle Preise inkl. gesetzlicher Umsatzsteuer.</p></div></div>
 
- <div class="band sand" id="ablauf"><div class="wrap split">
-  <figure class="ph"><img src="img/foto-mann-notizbuch.jpg" srcset="img/foto-mann-notizbuch-800.jpg 800w, img/foto-mann-notizbuch.jpg 1000w" sizes="(max-width:980px) 92vw, 540px" width="1000" height="1250" alt="Ein Mann schreibt entspannt am Holztisch in ein Notizbuch" loading="lazy"></figure>
-  <div><span class="eyebrow">Ablauf</span><h2>Zehn Minuten am Tag. <em>Für dich.</em></h2>
-   <div class="steps"><div class="step"><div><h3>Thema wählen</h3><p>Blätter in die Seiten hinein und nimm das Thema, bei dem du jetzt stärker werden willst.</p></div></div>
-   <div class="step"><div><h3>Sicher bezahlen</h3><p>Die Zahlung läuft über Digistore24, einen der großen deutschen Anbieter für digitale Produkte. Dort bekommst du auch deine Rechnung.</p></div></div>
-   <div class="step"><div><h3>Heute starten</h3><p>Direkt nach dem Kauf öffnest du die PDF. 10 bis 15 Minuten am Tag reichen. Kleine Schritte, jeden Tag.</p></div></div></div></div></div></div>
+ <div class="bleed l sand" id="ablauf">
+  <figure class="ph"><img src="img/foto-mann-notizbuch.jpg" srcset="img/foto-mann-notizbuch-800.jpg 800w, img/foto-mann-notizbuch.jpg 1000w" sizes="(max-width:980px) 100vw, 50vw" width="1000" height="1250" alt="Ein Mann schreibt entspannt am Holztisch in ein Notizbuch" loading="lazy" style="object-position:50% 35%"></figure>
+  <div class="tx"><span class="eyebrow">Ablauf</span><h2>Zehn Minuten am Tag.<br><em>Für dich.</em></h2>
+   <div class="steps"><div class="step"><div><h3>Thema wählen</h3><p>Blätter hinein und nimm das Thema, bei dem du jetzt stärker werden willst.</p></div></div>
+   <div class="step"><div><h3>Sicher bezahlen</h3><p>Die Zahlung läuft über Digistore24. Dort bekommst du auch deine Rechnung.</p></div></div>
+   <div class="step"><div><h3>Heute starten</h3><p>Direkt nach dem Kauf öffnest du die PDF. 10 bis 15 Minuten am Tag reichen.</p></div></div></div></div>
+ </div>
 
- <div class="band" id="vergleich"><div class="wrap"><span class="eyebrow">Was sich verändert</span><h2>Welches Heft passt <em>zu dir?</em></h2>
+ <div class="band" id="vergleich"><div class="wrap">
+  <div class="head center"><span class="eyebrow">Was sich verändert</span><h2>Welches Heft passt<br><em>zu dir?</em></h2></div>
   <div class="cmp">
    <div class="cmpc from"><h3>Wo du vielleicht gerade stehst</h3><ul>
     <li>Die Stimme in deinem Kopf ist streng und laut.</li>
@@ -211,46 +263,49 @@ footer .wm{height:34px;width:auto;margin-bottom:18px}
     <li>Gute Vorsätze halten nur ein paar Tage.</li>
     <li>Vor den Feiertagen graut dir schon jetzt.</li></ul></div>
    <div class="cmpc to"><h3>Was sich Schritt für Schritt verändert</h3><ul>
-    <li>Du antwortest dir selbst ruhiger und freundlicher.<small><a href="#produkt-leiser-kritiker">Leiser Kritiker</a> · 14 Tage · 12 €</small></li>
-    <li>Du setzt Grenzen, ohne dich danach schuldig zu fühlen.<small><a href="#produkt-grenzen">Grenzen ohne Schuld</a> · 10 Tage · 12 €</small></li>
-    <li>Kleine Gewohnheiten werden sichtbar und bleiben.<small><a href="#produkt-paket">Selbstwert-Paket</a> mit Tracker · 19 €</small></li>
-    <li>Du gehst mit einem Plan in die Feiertage und bleibst bei dir.<small><a href="#produkt-feiertage">Feiertags-Survival-Kit</a> · 9 €</small></li></ul></div>
+    <li>Du sprichst ruhiger und freundlicher mit dir.<small><a href="#produkt-leiser-kritiker">Leiser Kritiker</a> · 14 Tage · 12 €</small></li>
+    <li>Du setzt Grenzen ohne Schuldgefühl.<small><a href="#produkt-grenzen">Grenzen ohne Schuld</a> · 10 Tage · 12 €</small></li>
+    <li>Kleine Gewohnheiten werden sichtbar und bleiben.<small><a href="#produkt-paket">Selbstwert-Paket</a> · 19 €</small></li>
+    <li>Du gehst mit einem Plan in die Feiertage.<small><a href="#produkt-feiertage">Feiertags-Survival-Kit</a> · 9 €</small></li></ul></div>
   </div></div></div>
 
- <div class="band sand" id="empfehlungen"><div class="wrap"><span class="eyebrow">Empfehlungen</span><h2>Werkzeuge für <em>deinen Weg.</em></h2>
-  <p class="lead">Dinge, die ich selbst nutze oder guten Gewissens weiterempfehle. Sorgfältig ausgewählt, ohne Hochglanz-Versprechen.</p>
-  <div class="recs sandrecs" id="recs">
-   <div class="rec" data-n="01" data-cat="buecher"><h3>Bücher</h3><p>Lesenswertes zu Selbstwert, Selbstmitgefühl und Grenzen, verständlich geschrieben.</p><span class="soon">In Vorbereitung</span></div>
-   <div class="rec" data-n="02" data-cat="journaling"><h3>Journaling</h3><p>Notizbücher und Stifte, mit denen Schreiben zum ruhigen Ritual wird.</p><span class="soon">In Vorbereitung</span></div>
-   <div class="rec" data-n="03" data-cat="ruhe"><h3>Ruhe &amp; Alltag</h3><p>Kleine Helfer für mehr Ruhe zwischendurch und Abende, die dir gehören.</p><span class="soon">In Vorbereitung</span></div>
+ <figure class="quote"><img src="img/foto-paar-feldweg.jpg" srcset="img/foto-paar-feldweg-800.jpg 800w, img/foto-paar-feldweg.jpg 1600w" sizes="100vw" width="1600" height="900" alt="Ein Mann und eine Frau gehen im warmen Abendlicht einen Feldweg entlang" loading="lazy" id="para">
+  <blockquote><span class="s">Egal, wo du gerade stehst.</span><span class="s">Der nächste Schritt <em>nach vorne</em> ist möglich.</span></blockquote></figure>
+
+ <div class="band sand" id="empfehlungen"><div class="wrap">
+  <div class="head center"><span class="eyebrow">Empfehlungen</span><h2>Werkzeuge für<br><em>deinen Weg.</em></h2>
+   <p class="lead">Dinge, die ich selbst nutze oder guten Gewissens weiterempfehle.</p></div>
+  <div class="recs" id="recs">
+   <div class="rec" data-n="01" data-cat="buecher"><h3>Bücher</h3><p>Lesenswertes zu Selbstwert, Selbstmitgefühl und Grenzen.</p><span class="soon">In Vorbereitung</span></div>
+   <div class="rec" data-n="02" data-cat="journaling"><h3>Journaling</h3><p>Notizbücher und Stifte, mit denen Schreiben zum Ritual wird.</p><span class="soon">In Vorbereitung</span></div>
+   <div class="rec" data-n="03" data-cat="ruhe"><h3>Ruhe &amp; Alltag</h3><p>Kleine Helfer für mehr Ruhe und Abende, die dir gehören.</p><span class="soon">In Vorbereitung</span></div>
   </div>
   <p class="affil">* Mit Sternchen markierte Links sind Affiliate-Links. Kaufst du darüber, erhalte ich eine kleine Provision. Für dich ändert sich am Preis nichts.</p></div></div>
 
- <figure class="quote"><div class="ph"><img src="img/foto-paar-feldweg.jpg" srcset="img/foto-paar-feldweg-800.jpg 800w, img/foto-paar-feldweg.jpg 1600w" sizes="100vw" width="1600" height="900" alt="Ein Mann und eine Frau gehen im warmen Abendlicht einen Feldweg entlang" loading="lazy"></div>
-  <blockquote>Egal, wo du gerade stehst. Der nächste Schritt <em>nach vorne</em> ist möglich.</blockquote></figure>
-
  <div class="band" id="ueber"><div class="wrap about">
-  <div><span class="eyebrow">Über mich</span><h2>Hinter <em>Aufwärtsblick.</em></h2>
-   <p>Aufwärtsblick ist aus meinem Buch „Trotz allem aufwärts“ entstanden. Ich weiß selbst, wie es sich anfühlt, festzustecken und zu zweifeln. Genau deshalb will ich dir zeigen: Egal, wo du gerade stehst, der nächste Schritt nach vorne ist möglich.</p>
-   <p>Die Workbooks sind das, was ich mir damals selbst gewünscht hätte. Keine großen Versprechen, sondern Übungen, die du an einem ganz normalen Dienstagabend wirklich machst. Und die sich Woche für Woche summieren.</p>
-   <p>Auf Instagram teile ich jeden Tag einen Impuls für mehr Stärke, Mut und Klarheit im Alltag.</p>
+  <div><span class="eyebrow">Über mich</span><h2>Hinter<br><em>Aufwärtsblick.</em></h2>
+   <p>Aufwärtsblick ist aus meinem Buch „Trotz allem aufwärts“ entstanden.</p>
+   <p>Ich weiß selbst, wie es sich anfühlt, festzustecken und zu zweifeln. Genau deshalb will ich dir zeigen: Egal, wo du gerade stehst, der nächste Schritt nach vorne ist möglich.</p>
+   <p>Die Workbooks sind das, was ich mir damals selbst gewünscht hätte. Keine großen Versprechen, sondern Übungen, die du an einem ganz normalen Dienstagabend wirklich machst.</p>
    <p class="sig">Benjamin</p>
    <a class="tl" href="https://www.instagram.com/aufwaertsblick/">Aufwärtsblick auf Instagram</a></div>
   <div class="vals"><div class="val"><b>Ehrlich statt Hochglanz.</b><span>Ich verspreche keine Heilung und keine Wunder. Ich gebe dir Werkzeuge, mit denen du dich selbst besser verstehst.</span></div>
    <div class="val"><b>Mit Quellen.</b><span>Wo ich mich auf Forschung beziehe, nenne ich sie, zum Beispiel Neff (2003) oder Gollwitzer (1999).</span></div>
    <div class="val"><b>Mit Verantwortung.</b><span>Jedes Heft enthält Hilfsnummern für schwere Momente. Selbstcoaching ersetzt keine Therapie.</span></div></div></div></div>
 
- <div class="band sand" id="fragen"><div class="wrap" style="max-width:860px"><span class="eyebrow">FAQ</span><h2>Häufige <em>Fragen.</em></h2><div id="faq" style="margin-top:48px"></div></div></div>
+ <div class="band sand" id="fragen"><div class="wrap" style="max-width:860px"><div class="head center" style="margin-bottom:40px"><span class="eyebrow">FAQ</span><h2>Häufige <em>Fragen.</em></h2></div><div id="faq"></div></div></div>
 
- <div class="band free" id="gratis"><div class="wrap split">
-  <div><img class="cov" src="img/starter-1.jpg" alt="Cover Starter-Set 7 Tage Selbstwert-Impulse" loading="lazy">
-   <span class="eyebrow">Gratis starten</span><h2>Starte heute. <em>Kostenlos.</em></h2>
-   <p>Das Starter-Set: 7 Tage, 7 Impulse für mehr Stärke und einen freundlicheren Blick auf dich selbst. Mit 4 Übungen gegen den inneren Kritiker und 21 Sätzen für schwere Tage. PDF, 12 Seiten, ohne Anmeldung.</p>
-   <p style="margin-top:32px"><a class="btn" href="https://drive.google.com/file/d/1IQe6NMoLpSJv1OmAecZo_5e7WScfUHD9/view">Starter-Set öffnen</a></p></div>
-  <figure class="ph"><img src="img/foto-frau-fenster.jpg" srcset="img/foto-frau-fenster-800.jpg 800w, img/foto-frau-fenster.jpg 1000w" sizes="(max-width:980px) 92vw, 540px" width="1000" height="1250" alt="Eine Frau sitzt mit Tee und Notizbuch lächelnd am hellen Fenster" loading="lazy"></figure></div></div>
+ <div class="bleed r free" id="gratis">
+  <div class="tx"><img class="cov" src="img/starter-1.jpg" alt="Cover Starter-Set 7 Tage Selbstwert-Impulse" loading="lazy">
+   <span class="eyebrow">Gratis starten</span><h2>Starte heute.<br><em>Kostenlos.</em></h2>
+   <p class="lead"><span class="s">7 Tage, 7 Impulse für mehr Stärke und einen freundlicheren Blick auf dich selbst.</span><span class="s">PDF, 12 Seiten, ohne Anmeldung.</span></p>
+   <p style="margin-top:28px"><a class="btn" href="https://drive.google.com/file/d/1IQe6NMoLpSJv1OmAecZo_5e7WScfUHD9/view">Starter-Set öffnen</a></p></div>
+  <figure class="ph"><img src="img/foto-frau-fenster.jpg" srcset="img/foto-frau-fenster-800.jpg 800w, img/foto-frau-fenster.jpg 1000w" sizes="(max-width:980px) 100vw, 50vw" width="1000" height="1250" alt="Eine Frau sitzt mit Tee und Notizbuch lächelnd am hellen Fenster" loading="lazy" style="object-position:50% 30%"></figure>
+ </div>
 
  <div class="band crisis"><div class="wrap"><b>Wenn es dir gerade sehr schlecht geht:</b> Bitte hol dir sofort Hilfe. TelefonSeelsorge 0800 111 0 111 oder 0800 111 0 222 (DE, kostenlos, rund um die Uhr), 142 (AT), 143 (CH), Notruf 112. Meine Workbooks sind Selbstcoaching-Material zur Selbstreflexion und ersetzen keine ärztliche oder psychotherapeutische Behandlung.</div></div>
 </section>
+<dialog class="lb" id="lb" aria-label="Vorschau"><div class="lb-in"><button class="lb-x" type="button" data-lbclose aria-label="Schließen">×</button><div class="lb-img"><img id="lbImg" src="" alt=""></div><div class="lb-side"><span class="eyebrow" id="lbEy">Vorschau</span><h3 id="lbT"></h3><p class="cap" id="lbCap"></p><div class="lb-nav"><button type="button" data-lb="-1" aria-label="Vorherige Seite">‹</button><button type="button" data-lb="1" aria-label="Nächste Seite">›</button><span class="lb-count" id="lbN" style="align-self:center;margin-left:8px"></span></div><div class="row" id="lbAct"></div></div></div></dialog>
 
 <!-- ============ PRODUKT ============ -->
 <section class="view band" id="v-produkt"><div class="wrap" id="produkt"></div></section>
@@ -302,10 +357,10 @@ const DR = id => "https://drive.google.com/file/d/" + id + "/view";
 document.getElementById("trust").innerHTML = [["dl","Sofort-Download","PDF direkt nach dem Kauf"],["shield","14 Tage Geld zurück","bei jedem Workbook"],["pen","Drucken oder Tablet","A4, zum Ausfüllen"],["book","Psychologie mit Quellen","verständlich erklärt"]]
  .map(([i,a,b]) => `<div class="t"><b>${a}</b>${b}</div>`).join("");
 document.getElementById("pains").innerHTML = [["Das war wieder peinlich.","Nach jedem Gespräch spielst du alles noch einmal durch und findest deine Fehler."],["Klar, mach ich gern.","Du sagst Ja, obwohl du Nein meinst. Und abends bist du leer."],["Stell dich nicht so an.","Mit anderen bist du geduldig. Mit dir selbst nie."],["Ich muss erst alles schaffen.","Pausen fühlen sich an, als hättest du sie dir nicht verdient."]]
- .map(([q,t]) => `<div class="pain"><q>${q}</q><span class="meta">${t}</span></div>`).join("");
+ .map(([q,t]) => `<div class="pain"><q>${q}</q><span>${t}</span></div>`).join("");
 
 const P = [
- {key:"leiser-kritiker", id:782951, img:"kritiker", name:"Leiser Kritiker", sub:"14 Tage, um den inneren Kritiker leiser und deine eigene Stimme stärker zu machen", price:"12 €", pages:26, days:"14 Tage",
+ {key:"leiser-kritiker", teaser:"Den inneren Kritiker leiser drehen und die eigene Stimme stärken.", id:782951, img:"kritiker", name:"Leiser Kritiker", sub:"14 Tage, um den inneren Kritiker leiser und deine eigene Stimme stärker zu machen", price:"12 €", pages:26, days:"14 Tage",
   short:["14 Tagesübungen in 4 Etappen","Übersetzungshilfe: 12 Kritiker-Sätze mit Antworten","Vorher-nachher-Check, Notfallkarte, 4-Wochen-Plan"],
   text:"Kennst du Sätze wie „Das war wieder peinlich“ oder „Du bist nicht gut genug“? Fast jeder Mensch hat so eine Stimme. Sie ist irgendwann entstanden, um dich zu schützen. Nur ihr Ton ist hart geblieben. Dieses Workbook will sie nicht zum Schweigen bringen. Es hilft dir, sie leiser zu drehen und ihr eine zweite Stimme gegenüberzustellen: deine innere Fürsorge.",
   toc:["Erkennen (Tag 1–4): Was sagt er, wann, und wessen Stimme ist das?","Verstehen (Tag 5–7): Was will er schützen? Wo entscheidet er noch mit?","Antworten (Tag 8–11): Dialog, Freundinnen-Frage, Fakten-Check, Mitgefühls-Brief","Neu sprechen (Tag 12–14): Sätze, die du dir wirklich glaubst","Dein Startpunkt und dein Ergebnis: Vorher-nachher-Check","Übersetzungshilfe: 12 Kritiker-Sätze und freundliche Antworten","Selbstmitgefühls-Pause für laute Momente (1 Minute)","Notfallkarte zum Ausschneiden und Kritiker-Tagebuch für 2 Wochen","4-Wochen-Plan zum Dranbleiben, Quellen und Hilfsangebote"],
@@ -314,7 +369,7 @@ const P = [
   method:"Kritiker-Dialog, Freundinnen-Frage, Gedanken-Check nach den Grundideen der kognitiven Verhaltenstherapie (Beck) und Selbstmitgefühl nach Kristin Neff (2003), Abstand durch Selbstgespräche in der dritten Person (Kross u. a., 2014). Alle Quellen stehen im Heft.",
   caps:["Cover","Tag 1: Wer spricht da eigentlich?","Tag 8: Der Dialog","Übersetzungshilfe: 12 Kritiker-Sätze"],
   files:[["Workbook „Leiser Kritiker“ (PDF)","1pKXt9MYg1-oRmGPr3JTxW7XN-l3CQb52"]], pair:"paket"},
- {key:"grenzen", id:782952, img:"grenzen", name:"Grenzen ohne Schuld", sub:"10 Tage Nein sagen lernen. Klar, mutig, ohne schlechtes Gewissen", price:"12 €", pages:21, days:"10 Tage",
+ {key:"grenzen", teaser:"Klar Nein sagen, ohne danach ein schlechtes Gewissen zu haben.", id:782952, img:"grenzen", name:"Grenzen ohne Schuld", sub:"10 Tage Nein sagen lernen. Klar, mutig, ohne schlechtes Gewissen", price:"12 €", pages:21, days:"10 Tage",
   short:["10 Tagesübungen in 4 Etappen","Satzbank mit 20 Sätzen + Antworten auf Gegenwind","Gesprächsplan, Grenzen-Landkarte, Vorher-nachher-Check"],
   text:"Wenn du immer Ja sagst, sagst du irgendwann Nein zu dir selbst. Zu Ruhe, Gesundheit und Zeit für das, was dir wichtig ist. Grenzen sind kein Egoismus. Sie sorgen dafür, dass du da sein kannst, ohne dich zu verlieren. Dieses Workbook führt dich von „Mir ist alles zu viel“ zu freundlichen, klaren Grenzen.",
   toc:["Wahrnehmen (Tag 1–2): Grenz-Inventur und warum Nein so schwerfällt","Klären (Tag 3–4): deine Grenzlinie und deine Werte","Sagen (Tag 5–7): das kleine Nein, Ich-Botschaften, Grenzen im Job","Halten (Tag 8–10): Familie und Feiertage, schlechtes Gewissen, dein Plan","Startpunkt und Grenzen-Landkarte: Wo brauchst du am meisten Schutz?","Satzbank mit 20 Sätzen für ein freundliches Nein","Wenn andere auf dein Nein reagieren: 6 typische Reaktionen und ruhige Antworten","Gesprächsplan für ein großes Grenzgespräch (DESC-Modell)","Grenz-Protokoll für 7 Tage, Ergebnis-Check, Quellen und Hilfsangebote"],
@@ -323,7 +378,7 @@ const P = [
   method:"Grenz-Inventur, Werte-Kompass, Ich-Botschaften und konkrete Wenn-dann-Pläne, mit denen Vorsätze im Alltag besser gelingen (Gollwitzer, 1999), dazu der DESC-Gesprächsplan aus dem Selbstbehauptungstraining (Bower &amp; Bower, 1976). Alle Quellen stehen im Heft.",
   caps:["Cover","Tag 5: Das kleine Nein","Satzbank: 20 Sätze","Gesprächsplan für große Grenzgespräche"],
   files:[["Workbook „Grenzen ohne Schuld“ (PDF)","1-PSSdUvavDwj1w3zj6fbKq6cGc-_ELnH"]], pair:"paket"},
- {key:"paket", id:782953, img:"paket", badge:"Alles in einem", name:"Selbstwert-Paket", sub:"Leiser Kritiker + Grenzen ohne Schuld + Bonus: Gewohnheits-Tracker", price:"19 €", pages:67, days:"24 Tage",
+ {key:"paket", teaser:"Beide Workbooks zusammen, dazu der Gewohnheits-Tracker als Bonus.", id:782953, img:"paket", badge:"Alles in einem", name:"Selbstwert-Paket", sub:"Leiser Kritiker + Grenzen ohne Schuld + Bonus: Gewohnheits-Tracker", price:"19 €", pages:67, days:"24 Tage",
   short:["Beide Workbooks (47 Seiten, 24 Tagesübungen)","Bonus: Gewohnheits-Tracker (20 Seiten)","Alle Werkzeuge: Übersetzungshilfe, Satzbank, Gesprächsplan"],
   text:"Freundlicher mit dir sprechen und klarer Nein sagen: Die beiden Themen hängen eng zusammen. Wer seinen inneren Kritiker leiser dreht, traut sich eher, Grenzen zu setzen. Und umgekehrt. Im Paket bekommst du beide Workbooks und als Bonus den Gewohnheits-Tracker für 2027, mit dem du kleine Schritte sichtbar machst.",
   toc:["Workbook „Leiser Kritiker“: 14 Tage (26 Seiten)","Workbook „Grenzen ohne Schuld“: 10 Tage (21 Seiten)","Bonus: Gewohnheits-Tracker mit Gewohnheits-Baukasten, 12 Monatsseiten, 3 Quartals-Checks und Jahresrückblick (19 Seiten)"],
@@ -332,7 +387,7 @@ const P = [
   method:"Alle Methoden aus beiden Workbooks, dazu ein Gewohnheits-Baukasten nach der Forschung zur Gewohnheitsbildung (Lally u. a., 2010) und die Regel „nie zweimal aussetzen“.",
   caps:["Alle drei Hefte im Paket","Monatsseite im Gewohnheits-Tracker","Leiser Kritiker: Tag 8","Grenzen ohne Schuld: Satzbank"], gal:["paket-1","tracker-2","kritiker-3","grenzen-3"],
   files:[["Workbook „Leiser Kritiker“ (PDF)","1pKXt9MYg1-oRmGPr3JTxW7XN-l3CQb52"],["Workbook „Grenzen ohne Schuld“ (PDF)","1-PSSdUvavDwj1w3zj6fbKq6cGc-_ELnH"],["Bonus: Gewohnheits-Tracker (PDF)","1kjblzV1iNEPXlNHH43SLWdXBIOlOpXA5"]], pair:"feiertage"},
- {key:"feiertage", id:783074, img:"feiertage", badge:"Nur bis 31.12.", name:"Feiertags-Survival-Kit", sub:"Stark durch Weihnachten und Silvester. Mit Familie, Erwartungen und dir selbst", price:"9 €", pages:15, days:"vorher · währenddessen · danach",
+ {key:"feiertage", teaser:"Gelassen und bei dir bleiben, an Weihnachten und Silvester.", id:783074, img:"feiertage", badge:"Nur bis 31.12.", name:"Feiertags-Survival-Kit", sub:"Stark durch Weihnachten und Silvester. Mit Familie, Erwartungen und dir selbst", price:"9 €", pages:15, days:"vorher · währenddessen · danach",
   short:["„Ich bleibe bis …“-Planer und Energie-Budget","15 Sätze für schwierige Gespräche am Esstisch","Neu: Gastgeber-Entlastung, Absprache-Plan, Trauer an Festtagen"],
   text:"Volle Kalender, hohe Erwartungen, alte Familienrollen, Fragen am Esstisch, die wehtun. Oder eine Stille, die lauter ist als jedes Fest. Dieses Kit hilft dir, die Tage vorher zu planen, währenddessen bei dir zu bleiben und danach freundlich zurückzuschauen.",
   toc:["Erwartungs-Check","„Ich bleibe bis …“-Planer mit Wenn-dann-Plan","Energie-Budget für die Feiertage","Gastgeberin oder Gastgeber? Weniger ist genug","Die Absprache mit deiner Begleitung (Codewort, Abfahrt, Rollen)","15 Sätze für schwierige Gespräche am Esstisch","Ausstieg in 4 Schritten, wenn es kracht","Wenn dein innerer Kritiker mitfeiert","Allein an den Feiertagen, mit Hilfsangeboten","Wenn Trauer mitfeiert: der leere Stuhl am Tisch","Notfallkarte fürs Handy","Rückblick statt Vorsätze"],
@@ -345,11 +400,15 @@ const P = [
 if (ADVENT) { const pk = P.find(p => p.key === "paket"); pk.price = "15 €"; pk.was = "19 €"; pk.wasNote = " mit Code ADVENT15"; pk.badge = "Adventspreis bis 22.12."; }
 const byKey = k => P.find(p => p.key === k);
 const priceHtml = p => `<div class="price">${p.price}${p.was ? `<span class="was">statt <s>${p.was}</s>${p.wasNote || ""}</span>` : ""}</div>`;
+const NB = t => t.replace(/(\S)-(\S)/g, "$1\u2011$2");
+const stage = p => p.key === "paket"
+ ? `<span class="fan"><span class="cover"><img src="img/kritiker-1.jpg" alt="" loading="lazy"></span><span class="cover"><img src="img/grenzen-1.jpg" alt="" loading="lazy"></span><span class="cover"><img src="img/tracker-1.jpg" alt="" loading="lazy"></span></span>`
+ : `<span class="cover"><img src="img/${p.img}-1.jpg" alt="" loading="lazy"></span>`;
 document.getElementById("grid").innerHTML = P.map(p => `
- <article class="card"><a class="im" href="#produkt-${p.key}"><img src="img/${p.img}-1.jpg" alt="Cover ${p.name}" loading="lazy"></a>
- <div>${p.badge ? `<span class="badge">${p.badge}</span>` : ""}<h3>${p.name}</h3><p class="meta" style="margin-bottom:.4em">${p.sub}</p>
- <ul>${p.short.map(s => `<li>${s}</li>`).join("")}</ul>
- <div class="row" style="justify-content:space-between;align-items:flex-end">${priceHtml(p)}<div class="row" style="gap:12px"><a class="btn alt sm" href="#produkt-${p.key}">Ansehen</a>${BUY(p,"sm","Kaufen")}</div></div></div></article>`).join("");
+ <article class="wb"><button class="stage" type="button" data-preview="${p.key}" aria-label="Vorschau ${p.name} öffnen">${p.badge ? `<span class="badge">${p.badge}</span>` : ""}${stage(p)}<span class="peek">Blick ins Heft</span></button>
+ <div class="wb-body"><h3><a href="#produkt-${p.key}">${NB(p.name)}</a></h3><p class="sub">${p.teaser}</p>
+ <div class="wb-foot">${priceHtml(p)}<span class="meta">${p.key === "feiertage" ? "15 Seiten" : p.days + " · " + p.pages + " S."}</span></div>
+ <div class="wb-btns"><a class="btn alt sm" href="#produkt-${p.key}">Details</a>${BUY(p,"sm","Kaufen")}</div></div></article>`).join("");
 
 if (!VERKAUF_OFFEN([782951,782952,782953,783074])) document.getElementById("soonGrid").hidden = false;
 
@@ -368,16 +427,16 @@ function produkt(p) {
  const gal = (p.gal || [1,2,3,4].map(i => `${p.img}-${i}`)).map((src,i) => `<figure><div class="im"><img src="img/${src}.jpg" alt="${p.caps[i]}" loading="lazy"></div><figcaption>${p.caps[i]}</figcaption></figure>`).join("");
  const pair = byKey(p.pair);
  return `<div class="crumb"><a href="#start">Shop</a> › <a href="#workbooks">Workbooks</a> › ${p.name}</div>
- <div class="pd"><div>${p.badge ? `<span class="badge">${p.badge}</span>` : ""}<h1 style="font-size:clamp(36px,5vw,58px)">${p.name}</h1><p class="lead">${p.sub}</p>
+ <div class="pd"><div>${p.badge ? `<span class="badge">${p.badge}</span>` : ""}<h1 style="font-size:clamp(36px,5vw,58px)">${NB(p.name)}</h1><p class="lead">${p.sub}</p>
   <div class="gal" id="gal">${gal}</div><div class="galnav"><button type="button" data-g="-1" aria-label="Vorherige Seite">‹</button><button type="button" data-g="1" aria-label="Nächste Seite">›</button></div>
   <h2 style="margin-top:56px">Darum geht's</h2><p>${p.text}</p>
-  <h2 style="margin-top:48px">Das steckt drin</h2><ol class="toc">${p.toc.map(t => `<li>${t}</li>`).join("")}</ol>
-  <div class="two" style="margin-top:48px"><div class="box"><h3>Passt zu dir, wenn …</h3><ul>${p.forYes.map(x => `<li>${x}</li>`).join("")}</ul></div><div class="box"><h3>Nicht das Richtige, wenn …</h3><ul>${p.forNo.map(x => `<li>${x}</li>`).join("")}</ul></div></div>
+  <h2 style="margin-top:48px">Das steckt drin</h2><ol class="toc">${p.toc.map(t => `<li>${NB(t)}</li>`).join("")}</ol>
+  <div class="two" style="margin-top:48px"><div class="box"><h3>Passt zu dir, wenn …</h3><ul class="dots">${p.forYes.map(x => `<li>${NB(x)}</li>`).join("")}</ul></div><div class="box"><h3>Nicht das Richtige, wenn …</h3><ul class="dots">${p.forNo.map(x => `<li>${NB(x)}</li>`).join("")}</ul></div></div>
   <div class="box" style="margin-top:40px"><h3>Methoden und Quellen</h3><p style="margin:0">${p.method}</p></div></div>
  <aside class="buybox">${priceHtml(p)}<p class="meta" style="margin-top:6px">${p.days} · PDF · ${p.pages} Seiten · Sofort-Download</p>
   <div class="note" style="margin-top:10px"><b>Du erhältst:</b> ${p.files.map(f => f[0]).join(", ")}. Digitaler Download, kein Versand. Den Download-Link bekommst du direkt nach der Zahlung auf der Danke-Seite und per E-Mail von Digistore24.</div>
   ${offen(p) ? `<a class="btn" style="width:100%;margin-top:8px" href="${DS(p.id)}">Jetzt kaufen</a>` : `<span class="btn soon" style="width:100%;margin-top:8px">Bald erhältlich</span><div class="soonnote">Der Kauf wird gerade bei Digistore24 freigeschaltet. Bis dahin: <a href="#gratis">Starter-Set gratis</a> · <a href="kalender/">Adventskalender</a></div>`}
-  <ul><li>Sichere Zahlung über Digistore24</li><li>14 Tage Geld zurück</li><li>Rechnung per E-Mail</li><li>Zum Ausdrucken oder am Tablet</li></ul>
+  <ul class="dots"><li>Sichere Zahlung über Digistore24</li><li>14 Tage Geld zurück</li><li>Rechnung per E-Mail</li><li>Zum Ausdrucken oder am Tablet</li></ul>
   ${pair ? `<div class="note" style="margin-top:18px"><b>Passt gut dazu:</b> <a href="#produkt-${pair.key}">${pair.name}</a>, ${pair.price}</div>` : ""}</aside></div>
  <div class="mbar">${priceHtml(p)}${BUY(p,"","Jetzt kaufen")}</div>
  <p class="meta" style="margin-top:28px">Selbstcoaching-Material zur Selbstreflexion, kein Ersatz für ärztliche oder psychotherapeutische Behandlung. In Krisen: TelefonSeelsorge 0800 111 0 111. Verkauf über die Digistore24 GmbH als Wiederverkäufer.</p>`;
@@ -397,7 +456,7 @@ const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const IO = "IntersectionObserver" in window && !RM ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); IO.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" }) : null;
 function reveal() {
  if (!IO) return;
- document.querySelectorAll(".view.on :is(.card,.pain,.step,.t,.val,details,.box,.toc li,.rec,.cmpc,.band>.wrap>h2,.band>.wrap>.eyebrow,.band>.wrap>.lead,.about>div>*,.split>*,.quote blockquote,.solve,.affil)").forEach((el, i) => {
+ document.querySelectorAll(".view.on :is(.wb,.pain,.step,.t,.val,details,.box,.toc li,.rec,.cmpc,.head,.about>div>*,.bleed .tx>*,.quote blockquote,.solve,.affil)").forEach((el, i) => {
   if (el.classList.contains("in")) return;
   el.classList.add("rv"); el.style.transitionDelay = (i % 4) * 70 + "ms"; IO.observe(el);
  });
@@ -405,6 +464,14 @@ function reveal() {
 const topBar = document.querySelector("header.top");
 addEventListener("scroll", () => topBar.classList.toggle("mini", scrollY > 40), { passive: true });
 const SECTIONS = ["workbooks","ablauf","vergleich","empfehlungen","ueber","fragen","gratis"];
+function sentences() {
+ const ABBR = /(?:\b\w|ca|inkl|bzw|vgl|Nr|Str|Art|Abs|S|Tel)\.$/;
+ document.querySelectorAll(".view.on:not(#v-impressum):not(#v-datenschutz) :is(p,li,.val>span,.pain>span,.step span):not([data-snt]):not(.meta):not(.fine)").forEach(el => {
+  el.dataset.snt = 1;
+  if (el.querySelector(".s,.btn,button,img,ul,br")) return;
+  el.innerHTML = el.innerHTML.replace(/([^\s<>]*[.!?]["“”]?)\s+(?=[„"]?[A-ZÄÖÜ])/g, (m, w) => ABBR.test(w) ? m : w + "<br>");
+ });
+}
 function route() {
  const h = location.hash.slice(1);
  let v = "start", el;
@@ -415,7 +482,7 @@ function route() {
  if (v === "start" && SECTIONS.includes(h) && (el = document.getElementById(h))) el.scrollIntoView();
  else window.scrollTo(0, 0);
  nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false");
- reveal();
+ sentences(); reveal();
 }
 const nav = document.getElementById("nav"), menuBtn = document.getElementById("menuBtn");
 menuBtn.addEventListener("click", () => { const o = nav.classList.toggle("open"); menuBtn.setAttribute("aria-expanded", String(o)); });
@@ -428,6 +495,18 @@ document.addEventListener("keydown", e => {
  const g = document.getElementById("gal"); if (!g || !document.getElementById("v-produkt").classList.contains("on")) return;
  if (e.key === "ArrowRight" || e.key === "ArrowLeft") g.scrollBy({ left: (e.key === "ArrowRight" ? 1 : -1) * 300, behavior: "smooth" });
 });
+const LB = document.getElementById("lb"); let lbP = null, lbI = 0;
+const lbPages = p => (p.gal || [1,2,3,4].map(i => `${p.img}-${i}`));
+function lbShow() { const pg = lbPages(lbP); lbI = (lbI + pg.length) % pg.length; const im = document.getElementById("lbImg"); im.src = `img/${pg[lbI]}.jpg`; im.alt = lbP.caps[lbI]; document.getElementById("lbCap").textContent = lbP.caps[lbI]; document.getElementById("lbN").textContent = `${lbI + 1} / ${pg.length}`; }
+function lbOpen(key) { lbP = byKey(key); lbI = 0; document.getElementById("lbT").textContent = lbP.name; document.getElementById("lbAct").innerHTML = `<a class="btn alt sm" href="#produkt-${lbP.key}" data-lbclose>Details</a>${BUY(lbP,"sm","Kaufen")}`; lbShow(); if (LB.showModal) LB.showModal(); else location.hash = "produkt-" + key; }
+document.addEventListener("click", e => {
+ const o = e.target.closest("[data-preview]"); if (o) { lbOpen(o.dataset.preview); return; }
+ const n = e.target.closest("[data-lb]"); if (n) { lbI += +n.dataset.lb; lbShow(); return; }
+ if (e.target.closest("[data-lbclose]") || e.target === LB) LB.close();
+});
+LB.addEventListener("keydown", e => { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { lbI += e.key === "ArrowRight" ? 1 : -1; lbShow(); } });
+const PARA = document.getElementById("para");
+if (PARA && !RM) addEventListener("scroll", () => { const r = PARA.parentElement.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) PARA.style.transform = `translateY(${(r.top + r.height / 2 - innerHeight / 2) * -0.08}px)`; }, { passive: true });
 addEventListener("hashchange", route); route();
 }
 </script>
