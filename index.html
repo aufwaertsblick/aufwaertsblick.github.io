@@ -387,7 +387,7 @@ footer .wm{height:34px;width:auto;margin-bottom:18px}
 const BERLIN = new Date(new Date().toLocaleString("en-US",{timeZone:"Europe/Berlin"}));
 /* ADVENT15-Aktion abgeschaltet (21.12.2026): kein Rabatt-Hinweis vor der Gewerbe-Anmeldung. Wieder aktivieren: Bedingung zurück auf 21./22.12. setzen. */
 const ADVENT = false;
-const AWIN_ID = ""; // Awin Publisher-ID eintragen, dann werden die Empfehlungen zu Links
+const AWIN_ID = "3195971"; // Awin Publisher-ID eintragen, dann werden die Empfehlungen zu Links
 function picksInit() {
  if (!AWIN_ID) return;
  document.querySelectorAll("a.pick[data-mid]").forEach(a => { a.href = "https://www.awin1.com/cread.php?awinmid=" + a.dataset.mid + "&awinaffid=" + AWIN_ID + "&ued=" + encodeURIComponent(a.dataset.url); });
